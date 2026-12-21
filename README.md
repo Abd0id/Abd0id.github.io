@@ -1,6 +1,6 @@
 # Abdellah Idfath — Portfolio
 
-Personal portfolio website for **Abdellah Idfath**, a Full-Stack / AI developer based in Youssoufia, Morocco.
+Personal portfolio website for me! **Abdellah Idfath**, a Full-Stack / AI developer based in Morocco.
 
 **Live site:** https://abd0id.github.io/
 
@@ -39,4 +39,4 @@ Then visit http://localhost:8000/.
 
 ## Deployment
 
-The site is deployed with **GitHub Pages** from this repository (`Abd0id/Abd0id.github.io`), so pushing changes to `index.html` updates https://abd0id.github.io/.
+The site is deployed with **GitHub Pages** from this repository (`Abd0id/Abd0id.github.io`).
