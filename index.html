@@ -21,9 +21,9 @@
     --fg: #11152B;
     --muted: #565D7C;
     --line: #CDD1E2;
-    --accent: #2433C4;
+    --accent: #3B5BFF;
     --accent-fg: #FFFFFF;
-    --accent-soft: #DDE1F8;
+    --accent-soft: #E3E8FF;
     --signal: #A86A0A;
     --ok: #1B7F4B;
     --agent-1: var(--accent);
@@ -140,7 +140,21 @@
 
   .portrait { margin: 0; position: relative; }
   .portrait .star { position: absolute; width: 155%; left: 50%; top: 46%; transform: translate(-50%, -50%); color: var(--accent); opacity: 0.38; z-index: 0; pointer-events: none; }
-  .portrait img { position: relative; z-index: 1; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); }
+  .portrait-frame { position: relative; z-index: 1; width: 100%; aspect-ratio: 1 / 1; border-radius: 4px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; }
+  .portrait-frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .portrait .portrait-light { opacity: 1; }
+  .portrait .portrait-dark { opacity: 0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .portrait .portrait-light { opacity: 0; }
+    :root:not([data-theme="light"]) .portrait .portrait-dark { opacity: 1; }
+  }
+  :root[data-theme="dark"] .portrait .portrait-light { opacity: 0; }
+  :root[data-theme="dark"] .portrait .portrait-dark { opacity: 1; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  :root.theme-transition,
+  :root.theme-transition * { transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), color 0.45s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), fill 0.45s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+  :root.theme-transition .portrait-frame img { transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important; }
   .portrait figcaption { position: relative; z-index: 1; font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 10px; }
 
   /* facts strip */
@@ -206,9 +220,22 @@
   .pill-btn:disabled { opacity: .5; cursor: default; }
   .sec .demo-note { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 4px 0 0; max-width: none; }
   canvas.plot { display: block; flex: none; width: 100%; height: 240px; }
-  .nn { margin: 18px 0 8px; }
+  .nn-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr); gap: 16px; margin: 18px 0 8px; align-items: stretch; }
+  .nn { margin: 0; }
   .nn-box { position: relative; height: 420px; background: var(--bg); }
   .nn-box canvas { display: block; width: 100%; height: 100%; }
+  .brain-panel { transition: border-color 0.4s ease, box-shadow 0.4s ease; }
+  .brain-panel.detected { border-color: #E53935; box-shadow: 0 0 0 1px rgba(229, 57, 53, 0.35), 0 0 22px -6px rgba(229, 57, 53, 0.35); }
+  .brain-badge { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: color 0.3s ease; }
+  .brain-badge .bdot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); transition: background-color 0.3s ease, box-shadow 0.3s ease; }
+  .brain-panel.detected .brain-badge { color: #E53935; font-weight: 500; }
+  .brain-panel.detected .brain-badge .bdot { background: #E53935; box-shadow: 0 0 8px #E53935; }
+  :root[data-theme="dark"] .brain-panel.detected { border-color: #FF5252; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brain-panel.detected { border-color: #FF5252; } }
+  .brain-box { position: relative; flex: 1; min-height: 360px; background: var(--bg); }
+  .brain-box canvas { display: block; width: 100%; height: 100%; }
+  .brain-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .brain-panel.detected .brain-foot .bf-tag { color: #E53935; font-weight: 500; }
   .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line); }
   .stats div { padding: 8px 12px; min-width: 0; }
   .stats div + div { border-left: 1px solid var(--line); }
@@ -253,7 +280,9 @@
     .entry { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .pipe { grid-template-columns: minmax(0, 1fr); gap: 24px; }
     .demo { grid-template-columns: minmax(0, 1fr); }
+    .nn-grid { grid-template-columns: minmax(0, 1fr); }
     .nn-box { height: 360px; }
+    .brain-box { min-height: 300px; height: 300px; }
     .pipe li::after { content: "\2193"; right: auto; left: 50%; top: auto; bottom: -20px; transform: translateX(-50%); }
     .contact-list li { grid-template-columns: minmax(0, 1fr) auto; }
     .contact-list .k { grid-column: 1 / -1; }
@@ -304,7 +333,9 @@
   .agent-dock { display: inline-flex; align-items: center; margin-right: 2px; }
   .agent-dot { width: 15px; height: 15px; border-radius: 50%; background: var(--line); border: 2px solid var(--bg); margin-left: -5px; transition: background-color .35s ease, transform .35s ease, box-shadow .35s ease; }
   .agent-dot:first-child { margin-left: 0; }
-  .agent-dot.on { transform: scale(1.18); box-shadow: 0 0 0 1px var(--bg), 0 0 7px -1px currentColor; }
+  .agent-dot.on { transform: scale(1.18); box-shadow: 0 0 0 1.5px var(--bg), 0 1px 4px color-mix(in srgb, currentColor 28%, transparent); }
+  :root[data-theme="dark"] .agent-dot.on { box-shadow: 0 0 0 1px var(--bg), 0 0 8px -1px color-mix(in srgb, currentColor 65%, transparent); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .agent-dot.on { box-shadow: 0 0 0 1px var(--bg), 0 0 8px -1px color-mix(in srgb, currentColor 65%, transparent); } }
 
   .agent-pill { display: none !important; }
   .agent-pill-count { font-variant-numeric: tabular-nums; }
@@ -313,7 +344,8 @@
   .agent-pill button { font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
   .agent-pill button:hover { border-color: var(--muted); }
   @media (max-width: 600px) { .agent-pill { font-size: 10.5px; padding: 6px 10px; gap: 7px; } .agent-pill-bar { width: 44px; } }
-  @media (prefers-reduced-motion: reduce) { .agent-layer, .agent-pill { display: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .agent-layer, .agent-pill, .agent-dock { display: none !important; } }
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) { .agent-layer, .agent-pill, .agent-dock { display: none !important; } }
   </style>
 </head>
 <body>
@@ -321,7 +353,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <div class="mark"><b>abdellah-idfath</b> / portfolio</div>
+    <div class="mark"><a href="index.html" style="color:inherit;text-decoration:none"><b>abdellah-idfath</b> /</a></div>
     <nav class="nav" aria-label="Sections" data-i18n-aria="Sections">
       <a href="#apropos" data-i18n>À propos</a>
       <a href="#projets" data-i18n>Projets</a>
@@ -351,7 +383,10 @@
         </div>
       </div>
       <figure class="portrait" data-agent="box">
-        <img src="Abdellah_Idfath.jpeg" alt="Portrait d’Abdellah Idfath" width="210" height="210">
+        <div class="portrait-frame">
+          <img class="portrait-light" src="Abdellah_Idfath_light.jpeg" alt="Portrait d’Abdellah Idfath" width="210" height="210">
+          <img class="portrait-dark" src="Abdellah_Idfath_dark.jpeg" alt="" aria-hidden="true" width="210" height="210">
+        </div>
         <figcaption data-i18n>formation IA · YouCode</figcaption>
       </figure>
     </div>
@@ -419,10 +454,25 @@
             </div>
           </div>
           <p class="demo-note" data-i18n>Simulation illustrative du pipeline : aucune donnée réelle n’est traitée.</p>
-          <div class="panel nn" data-agent="box">
-            <div class="panel-bar"><span>forward_propagation_sparse.py</span><button class="pill-btn replay" type="button" data-i18n>Rejouer</button></div>
-            <div class="nn-box">
-              <canvas role="img" aria-label="Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent" data-i18n-aria="Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent"></canvas>
+          <div class="nn-grid">
+            <div class="panel nn" data-agent="box">
+              <div class="panel-bar"><span>forward_propagation_sparse.py</span><button class="pill-btn replay" type="button" data-i18n>Rejouer</button></div>
+              <div class="nn-box">
+                <canvas role="img" aria-label="Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent" data-i18n-aria="Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent"></canvas>
+              </div>
+            </div>
+            <div class="panel brain-panel" id="brain-panel" data-agent="box">
+              <div class="panel-bar">
+                <span>grad_cam_3d.py</span>
+                <span class="brain-badge"><span class="bdot" aria-hidden="true"></span><span data-brain-status data-i18n>Gliome détecté</span></span>
+              </div>
+              <div class="brain-box">
+                <canvas role="img" aria-label="Cerveau 3D en rotation composé de particules avec détection visuelle d’un gliome en rouge" data-i18n-aria="Cerveau 3D en rotation composé de particules avec détection visuelle d’un gliome en rouge"></canvas>
+              </div>
+              <div class="brain-foot">
+                <span class="bf-tag" data-i18n>ROI · Gliome (97%)</span>
+                <span>Grad-CAM 3D</span>
+              </div>
             </div>
           </div>
           <p class="demo-note" data-i18n data-agent="box">Schéma illustratif : les poids, les activations et les sorties sont fictifs et ne représentent pas le modèle entraîné de NeuroVision AI. Bleu : poids positifs, orange : poids négatifs.</p>
@@ -505,6 +555,9 @@
           <p class="demo-note" data-i18n data-agent="box">Données simulées : heures d’étude (x) et note sur 20 (y). Animation pédagogique de la descente de gradient, pas les résultats réels d’EduPredict.</p>
           <p class="stack" data-i18n data-agent="box">Stack : Python, Pandas, NumPy, Scikit-learn</p>
         </article>
+        <div class="actions" style="margin-top:36px" data-agent="box">
+          <a class="btn primary" href="projects.html" data-i18n>Voir tous les projets →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -556,7 +609,7 @@
 
         <p class="label sub" data-i18n>Langues</p>
         <ul class="tags" style="margin-top:10px" data-agent="box">
-          <li data-i18n>Arabe, langue maternelle</li><li data-i18n>Anglais avancé (B2)</li><li data-i18n>Français professionnel</li>
+          <li data-i18n>Arabe, langue maternelle</li><li data-i18n>Anglais avancé</li><li data-i18n>Français professionnel</li>
         </ul>
       </div>
     </div>
@@ -588,7 +641,7 @@
 
 <script>
 (function () {
-  var EN = {"À propos": "About", "Projets": "Projects", "Compétences": "Skills", "Parcours": "Background", "Thème": "Theme", "Sections": "Sections", "Maroc · ouvert à un stage pré-embauche ou à un premier poste": "Morocco · open to an pre-employment internship or a first role", "Développeur Full-Stack | IA": "Full-Stack Developer | AI", "Voir les projets": "View projects", "Me contacter": "Get in touch", "formation IA · YouCode": "AI training · YouCode", "Basé à": "Based in", "Maroc": "Morocco", "Formation": "Education", "YouCode, depuis 2025": "YouCode, since 2025", "Dernier stage": "Latest internship", "Stack principale": "Main stack", "Développeur IA, avec une base web et backend": "AI developer with a web and backend foundation", "Développeur en spécialité Développement IA à YouCode, avec une base en développement web et backend. Je développe mes compétences en Python, en analyse de données et en Machine Learning, avec un intérêt particulier pour la préparation des données, l’entraînement et l’évaluation des modèles, ainsi que pour l’intégration de modèles d’IA dans des applications.": "Developer specializing in AI development at YouCode, with a foundation in web and backend development. I am building my skills in Python, data analysis and Machine Learning, with a particular interest in data preparation, model training and evaluation, and integrating AI models into applications.", "Je travaille en autonomie comme en équipe, avec Git, Jira et la méthodologie SCRUM.": "I work independently or in a team, with Git, Jira and the SCRUM methodology.", "Trois projets, de la donnée brute à l’application": "Three projects, from raw data to application", "Data pipeline": "Data pipeline", "Pipeline de traitement de données orchestré avec Apache Airflow. Les données sont nettoyées et transformées avec Pandas, puis chargées dans PostgreSQL, d’abord dans un schéma de staging, ensuite dans le schéma core.": "Data processing pipeline orchestrated with Apache Airflow. Data is cleaned and transformed with Pandas, then loaded into PostgreSQL, first into a staging schema, then into the core schema.", "Chaîne de traitement de DataStore360": "DataStore360 processing chain", "Nettoyage": "Cleaning", "Valeurs corrigées, doublons retirés": "Values fixed, duplicates removed", "Transformation": "Transformation", "Données mises en forme": "Data reshaped", "Chargement brut contrôlé": "Controlled raw load", "Schéma final prêt à interroger": "Final schema ready to query", "Stack : Python, Pandas, Apache Airflow, PostgreSQL": "Stack: Python, Pandas, Apache Airflow, PostgreSQL", "Machine Learning · régression": "Machine Learning · regression", "Modèle de régression qui prédit les résultats d’examens à partir des habitudes et des performances des étudiants.": "Regression model that predicts exam results from students’ habits and performance.", "Étapes d’EduPredict": "EduPredict steps", "Préparation": "Preparation", "Nettoyage des données": "Data cleaning", "Variables": "Features", "Sélection des variables utiles": "Selecting useful features", "Entraînement": "Training", "Modèle de régression": "Regression model", "Évaluation": "Evaluation", "Mesure des erreurs du modèle": "Measuring model error", "Stack : Python, Pandas, NumPy, Scikit-learn": "Stack: Python, Pandas, NumPy, Scikit-learn", "Ce que j’utilise au quotidien": "What I use day to day", "IA &amp; Machine Learning": "AI &amp; Machine Learning", "Régression": "Regression", "Préparation des données": "Data preparation", "Évaluation des modèles": "Model evaluation", "Analyse exploratoire": "Exploratory analysis", "Développement": "Development", "Outils &amp; infrastructure": "Tools &amp; infrastructure", "Automatisation": "Automation", "Bases relationnelles": "Relational databases", "Expérience et formation": "Experience and education", "Stagiaire Développeur Full Stack / IA": "Full Stack / AI Developer Intern", "2025 – en cours": "2025 – ongoing", "Formation Développement Full Stack | IA": "Full Stack Development | AI training", "Niveau Baccalauréat, Sciences Physiques": "Baccalaureate level, Physical Sciences", "Langues": "Languages", "Arabe, langue maternelle": "Arabic, native", "Anglais avancé (B2)": "Advanced English (B2)", "Français professionnel": "Professional French", "Parlons de votre prochain projet": "Let’s talk about your next project", "Je cherche un stage ou un premier poste en développement full-stack ou en IA. Écrivez-moi ou appelez-moi.": "I am looking for an internship or first role in full-stack or AI development. Write to me or call me.", "Téléphone": "Phone", "Abdellah Idfath · Développeur Full-Stack | IA": "Abdellah Idfath · Full-Stack Developer | AI", "Rejouer": "Replay", "Époque": "Epoch", "Droite ajustée": "Fitted line", "Simulation illustrative du pipeline : aucune donnée réelle n’est traitée.": "Illustrative simulation of the pipeline: no real data is processed.", "Données simulées : heures d’étude (x) et note sur 20 (y). Animation pédagogique de la descente de gradient, pas les résultats réels d’EduPredict.": "Simulated data: study hours (x) and score out of 20 (y). Teaching animation of gradient descent, not EduPredict’s real results.", "Nuage de points et droite de régression ajustée par descente de gradient": "Scatter plot and regression line fitted by gradient descent", "Je construis des pipelines de données et des applications qui intègrent des modèles d’IA. Mon dernier projet, NeuroVision AI, classe des IRM cérébrales par apprentissage profond et explique ses prédictions avec Grad-CAM.": "I build data pipelines and applications that integrate AI models. My latest project, NeuroVision AI, classifies brain MRI scans with deep learning and explains its predictions with Grad-CAM.", "Stage de développement full-stack et IA au sein d’une équipe de 4 stagiaires organisée en SCRUM.": "Full-stack and AI development internship within a SCRUM team of 4 interns.", "Deep learning · vision par ordinateur · Streamlit": "Deep learning · computer vision · Streamlit", "Plateforme qui classe des IRM cérébrales en quatre catégories (gliome, méningiome, tumeur hypophysaire, absence de tumeur) avec un réseau de neurones convolutif, et explique chaque prédiction avec des cartes de chaleur Grad-CAM. Outil de recherche et d’éducation, pas de diagnostic clinique.": "Platform that classifies brain MRI scans into four categories (glioma, meningioma, pituitary tumor, no tumor) with a convolutional neural network, and explains each prediction with Grad-CAM heatmaps. Research and education tool, not for clinical diagnosis.", "Chaîne de traitement de NeuroVision AI": "NeuroVision AI processing chain", "Modèle": "Model", "Chargement du modèle sérialisé": "Loading the serialized model", "Import d’une IRM PNG ou JPG": "Importing a PNG or JPG MRI scan", "Classification": "Classification", "Probabilités pour les 4 classes": "Probabilities for the 4 classes", "Carte de chaleur de l’attention du réseau": "Heatmap of where the network looks", "Rapport": "Report", "Export en Markdown ou JSON": "Export to Markdown or JSON", "Stack : Python, TensorFlow, Keras, Streamlit": "Stack: Python, TensorFlow, Keras, Streamlit", "Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent": "Neural network animation: the signal crosses the layers and only a few neurons activate", "Schéma illustratif : les poids, les activations et les sorties sont fictifs et ne représentent pas le modèle entraîné de NeuroVision AI. Bleu : poids positifs, orange : poids négatifs.": "Illustrative diagram: the weights, activations and outputs are made up and do not represent NeuroVision AI’s trained model. Blue: positive weights, orange: negative weights."};
+  var EN = {"À propos": "About", "Projets": "Projects", "Compétences": "Skills", "Parcours": "Background", "Thème": "Theme", "Sections": "Sections", "Maroc · ouvert à un stage pré-embauche ou à un premier poste": "Morocco · open to an pre-employment internship or a first role", "Développeur Full-Stack | IA": "Full-Stack Developer | AI", "Voir les projets": "View projects", "Me contacter": "Get in touch", "formation IA · YouCode": "AI training · YouCode", "Basé à": "Based in", "Maroc": "Morocco", "Formation": "Education", "YouCode, depuis 2025": "YouCode, since 2025", "Dernier stage": "Latest internship", "Stack principale": "Main stack", "Développeur IA, avec une base web et backend": "AI developer with a web and backend foundation", "Développeur en spécialité Développement IA à YouCode, avec une base en développement web et backend. Je développe mes compétences en Python, en analyse de données et en Machine Learning, avec un intérêt particulier pour la préparation des données, l’entraînement et l’évaluation des modèles, ainsi que pour l’intégration de modèles d’IA dans des applications.": "Developer specializing in AI development at YouCode, with a foundation in web and backend development. I am building my skills in Python, data analysis and Machine Learning, with a particular interest in data preparation, model training and evaluation, and integrating AI models into applications.", "Je travaille en autonomie comme en équipe, avec Git, Jira et la méthodologie SCRUM.": "I work independently or in a team, with Git, Jira and the SCRUM methodology.", "Trois projets, de la donnée brute à l’application": "Three projects, from raw data to application", "Data pipeline": "Data pipeline", "Pipeline de traitement de données orchestré avec Apache Airflow. Les données sont nettoyées et transformées avec Pandas, puis chargées dans PostgreSQL, d’abord dans un schéma de staging, ensuite dans le schéma core.": "Data processing pipeline orchestrated with Apache Airflow. Data is cleaned and transformed with Pandas, then loaded into PostgreSQL, first into a staging schema, then into the core schema.", "Chaîne de traitement de DataStore360": "DataStore360 processing chain", "Nettoyage": "Cleaning", "Valeurs corrigées, doublons retirés": "Values fixed, duplicates removed", "Transformation": "Transformation", "Données mises en forme": "Data reshaped", "Chargement brut contrôlé": "Controlled raw load", "Schéma final prêt à interroger": "Final schema ready to query", "Stack : Python, Pandas, Apache Airflow, PostgreSQL": "Stack: Python, Pandas, Apache Airflow, PostgreSQL", "Machine Learning · régression": "Machine Learning · regression", "Modèle de régression qui prédit les résultats d’examens à partir des habitudes et des performances des étudiants.": "Regression model that predicts exam results from students’ habits and performance.", "Étapes d’EduPredict": "EduPredict steps", "Préparation": "Preparation", "Nettoyage des données": "Data cleaning", "Variables": "Features", "Sélection des variables utiles": "Selecting useful features", "Entraînement": "Training", "Modèle de régression": "Regression model", "Évaluation": "Evaluation", "Mesure des erreurs du modèle": "Measuring model error", "Stack : Python, Pandas, NumPy, Scikit-learn": "Stack: Python, Pandas, NumPy, Scikit-learn", "Ce que j’utilise au quotidien": "What I use day to day", "IA &amp; Machine Learning": "AI &amp; Machine Learning", "Régression": "Regression", "Préparation des données": "Data preparation", "Évaluation des modèles": "Model evaluation", "Analyse exploratoire": "Exploratory analysis", "Développement": "Development", "Outils &amp; infrastructure": "Tools &amp; infrastructure", "Automatisation": "Automation", "Bases relationnelles": "Relational databases", "Expérience et formation": "Experience and education", "Stagiaire Développeur Full Stack / IA": "Full Stack / AI Developer Intern", "2025 – en cours": "2025 – ongoing", "Formation Développement Full Stack | IA": "Full Stack Development | AI training", "Niveau Baccalauréat, Sciences Physiques": "Baccalaureate level, Physical Sciences", "Langues": "Languages", "Arabe, langue maternelle": "Arabic, native", "Anglais avancé (B2)": "Advanced English (B2)", "Français professionnel": "Professional French", "Parlons de votre prochain projet": "Let’s talk about your next project", "Je cherche un stage ou un premier poste en développement full-stack ou en IA. Écrivez-moi ou appelez-moi.": "I am looking for an internship or first role in full-stack or AI development. Write to me or call me.", "Téléphone": "Phone", "Abdellah Idfath · Développeur Full-Stack | IA": "Abdellah Idfath · Full-Stack Developer | AI", "Rejouer": "Replay", "Époque": "Epoch", "Droite ajustée": "Fitted line", "Simulation illustrative du pipeline : aucune donnée réelle n’est traitée.": "Illustrative simulation of the pipeline: no real data is processed.", "Données simulées : heures d’étude (x) et note sur 20 (y). Animation pédagogique de la descente de gradient, pas les résultats réels d’EduPredict.": "Simulated data: study hours (x) and score out of 20 (y). Teaching animation of gradient descent, not EduPredict’s real results.", "Nuage de points et droite de régression ajustée par descente de gradient": "Scatter plot and regression line fitted by gradient descent", "Je construis des pipelines de données et des applications qui intègrent des modèles d’IA. Mon dernier projet, NeuroVision AI, classe des IRM cérébrales par apprentissage profond et explique ses prédictions avec Grad-CAM.": "I build data pipelines and applications that integrate AI models. My latest project, NeuroVision AI, classifies brain MRI scans with deep learning and explains its predictions with Grad-CAM.", "Stage de développement full-stack et IA au sein d’une équipe de 4 stagiaires organisée en SCRUM.": "Full-stack and AI development internship within a SCRUM team of 4 interns.", "Deep learning · vision par ordinateur · Streamlit": "Deep learning · computer vision · Streamlit", "Plateforme qui classe des IRM cérébrales en quatre catégories (gliome, méningiome, tumeur hypophysaire, absence de tumeur) avec un réseau de neurones convolutif, et explique chaque prédiction avec des cartes de chaleur Grad-CAM. Outil de recherche et d’éducation, pas de diagnostic clinique.": "Platform that classifies brain MRI scans into four categories (glioma, meningioma, pituitary tumor, no tumor) with a convolutional neural network, and explains each prediction with Grad-CAM heatmaps. Research and education tool, not for clinical diagnosis.", "Chaîne de traitement de NeuroVision AI": "NeuroVision AI processing chain", "Modèle": "Model", "Chargement du modèle sérialisé": "Loading the serialized model", "Import d’une IRM PNG ou JPG": "Importing a PNG or JPG MRI scan", "Classification": "Classification", "Probabilités pour les 4 classes": "Probabilities for the 4 classes", "Carte de chaleur de l’attention du réseau": "Heatmap of where the network looks", "Rapport": "Report", "Export en Markdown ou JSON": "Export to Markdown or JSON", "Stack : Python, TensorFlow, Keras, Streamlit": "Stack: Python, TensorFlow, Keras, Streamlit", "Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent": "Neural network animation: the signal crosses the layers and only a few neurons activate", "Schéma illustratif : les poids, les activations et les sorties sont fictifs et ne représentent pas le modèle entraîné de NeuroVision AI. Bleu : poids positifs, orange : poids négatifs.": "Illustrative diagram: the weights, activations and outputs are made up and do not represent NeuroVision AI’s trained model. Blue: positive weights, orange: negative weights.", "Gliome détecté": "Glioma detected", "ROI · Gliome (97%)": "ROI · Glioma (97%)", "Cerveau 3D en rotation composé de particules avec détection visuelle d’un gliome en rouge": "Rotating 3D particle brain with visual glioma detection highlighted in red", "Voir tous les projets →": "View all projects →"};
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-btn');
   var langBtn = document.getElementById('lang-btn');
@@ -656,12 +709,26 @@
     if (saved === 'en') apply('en');
   } catch (e) {}
 
+  var themeTimer;
   themeBtn.addEventListener('click', function () {
     var current = root.getAttribute('data-theme');
     if (!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     var next = current === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var applyTheme = function () {
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    };
+    if (!reduceMotion && document.startViewTransition) {
+      document.startViewTransition(applyTheme);
+    } else {
+      if (!reduceMotion) {
+        root.classList.add('theme-transition');
+        clearTimeout(themeTimer);
+        themeTimer = setTimeout(function () { root.classList.remove('theme-transition'); }, 450);
+      }
+      applyTheme();
+    }
   });
 
   langBtn.addEventListener('click', function () {
@@ -1001,6 +1068,7 @@
         });
         ctx.globalAlpha = 1;
       }
+      if (window.__setBrainDetected) window.__setBrainDetected(lp > 0.15);
     }
 
     function play() {
@@ -1030,8 +1098,312 @@
     whenVisible(panel, play);
   }
 
+  /* 3D rotating particle brain with red glioma cluster and visual detection bounding box */
+  function setupBrain(panel) {
+    if (!panel) return;
+    var box = panel.querySelector('.brain-box');
+    var cv = panel.querySelector('canvas');
+    var ctx = cv.getContext('2d');
+    var statusEl = panel.querySelector('[data-brain-status]');
+    var W = 0, H = 0, detected = true, angleY = 0.55, lastT = 0;
+
+    function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+    function isDark() {
+      var dt = document.documentElement.getAttribute('data-theme');
+      return dt === 'dark' || (!dt && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    function isEN() { return document.documentElement.lang === 'en'; }
+
+    /* generate clean, lightweight 3D brain mesh (Fibonacci hemispheres + cerebellum + red glioma cluster) */
+    var rand = rng(4242);
+    var particles = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
+
+    /* two cerebral hemispheres (~46 nodes each = 92 nodes) */
+    var hemiN = 46;
+    for (var sIdx = 0; sIdx < 2; sIdx++) {
+      var side = sIdx === 0 ? 1 : -1;
+      for (var i = 0; i < hemiN; i++) {
+        var sy = 1 - (i / (hemiN - 1)) * 2;
+        var rad = Math.sqrt(Math.max(0, 1 - sy * sy));
+        var theta = golden * i + sIdx * 1.4;
+        var sx = Math.cos(theta) * rad;
+        var sz = Math.sin(theta) * rad;
+
+        var hx = Math.abs(sx) * 0.56 + 0.05;
+        var frontTaper = 1 - 0.14 * Math.max(0, sz);
+        var baseFlat = sy < -0.15 ? 0.74 : 1.0;
+        var fold = 1 + 0.045 * Math.sin(hx * 9 + sz * 6) * Math.cos(sy * 7);
+
+        var x = side * hx * frontTaper * fold;
+        var y = (sy * 0.68 * baseFlat + 0.08) * fold;
+        var z = sz * 0.96 * fold;
+
+        if (sy < 0.05 && sy > -0.55 && sz > -0.35 && sz < 0.45) {
+          x += side * 0.08;
+          y -= 0.04;
+        }
+
+        var dx = x - 0.34, dy = y - 0.24, dz = z - 0.16;
+        var isGlioma = (dx * dx + dy * dy + dz * dz) < 0.072;
+        particles.push({ x: x, y: y, z: z, r: isGlioma ? 2.8 : 2.1, glioma: isGlioma, side: side });
+      }
+    }
+
+    /* cerebellum tucked at lower rear (14 nodes) */
+    var cerebN = 14;
+    for (var c = 0; c < cerebN; c++) {
+      var cy2 = 1 - (c / (cerebN - 1)) * 2;
+      var crad = Math.sqrt(Math.max(0, 1 - cy2 * cy2));
+      var ct = golden * c;
+      particles.push({
+        x: Math.cos(ct) * crad * 0.42,
+        y: cy2 * 0.22 - 0.44,
+        z: Math.sin(ct) * crad * 0.30 - 0.48,
+        r: 1.8,
+        glioma: false,
+        side: 0
+      });
+    }
+
+    /* compact red glioma cluster (16 nodes) */
+    for (var g = 0; g < 16; g++) {
+      var gy2 = 1 - (g / 15) * 2;
+      var grad2 = Math.sqrt(Math.max(0, 1 - gy2 * gy2));
+      var gt = golden * g + 0.7;
+      var gr = 0.13 + (g % 3) * 0.045;
+      particles.push({
+        x: 0.34 + Math.cos(gt) * grad2 * gr * 1.05,
+        y: 0.24 + gy2 * gr * 0.92,
+        z: 0.16 + Math.sin(gt) * grad2 * gr * 1.1,
+        r: 2.5 + (g % 2) * 0.6,
+        glioma: true,
+        side: 1
+      });
+    }
+
+    /* precompute stable 3D neighbor connections for a clean wireframe mesh */
+    var links = [];
+    var seen = {};
+    for (var a = 0; a < particles.length; a++) {
+      var pa = particles[a];
+      var nbrs = [];
+      for (var b = 0; b < particles.length; b++) {
+        if (a === b) continue;
+        var pb = particles[b];
+        if (pa.side !== 0 && pb.side !== 0 && pa.side !== pb.side) continue;
+        var ddx = pa.x - pb.x, ddy = pa.y - pb.y, ddz = pa.z - pb.z;
+        var dist = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
+        var maxD = (pa.glioma && pb.glioma) ? 0.34 : 0.48;
+        if (dist < maxD) nbrs.push({ idx: b, d: dist });
+      }
+      nbrs.sort(function (u, v) { return u.d - v.d; });
+      var limit = pa.glioma ? 3 : 3;
+      for (var k = 0; k < Math.min(limit, nbrs.length); k++) {
+        var j2 = nbrs[k].idx;
+        var key = a < j2 ? a + '-' + j2 : j2 + '-' + a;
+        if (!seen[key]) {
+          seen[key] = true;
+          links.push({ a: a, b: j2, glioma: pa.glioma && particles[j2].glioma });
+        }
+      }
+    }
+
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = box.clientWidth; H = box.clientHeight;
+      cv.width = Math.max(1, Math.round(W * dpr));
+      cv.height = Math.max(1, Math.round(H * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function updateStatus() {
+      panel.classList.toggle('detected', detected);
+      if (statusEl) {
+        if (detected) statusEl.textContent = isEN() ? 'Glioma detected' : 'Gliome détecté';
+        else statusEl.textContent = isEN() ? 'Scanning...' : 'Analyse...';
+      }
+    }
+
+    window.__setBrainDetected = function (val) {
+      if (detected !== val) {
+        detected = val;
+        updateStatus();
+      }
+    };
+
+    function draw(now) {
+      if (!W || !H) return;
+      var dark = isDark();
+      var cAccent = css('--accent');
+      var cMuted = css('--muted');
+      var cRed = dark ? '#FF5252' : '#DC2626';
+      var cRedSoft = dark ? 'rgba(255, 82, 82, 0.20)' : 'rgba(220, 38, 38, 0.14)';
+
+      ctx.clearRect(0, 0, W, H);
+
+      var cx = W * 0.5, cy = H * 0.51;
+      var scale = Math.min(W, H) * 0.38;
+      var fov = 3.1;
+      var cosY = Math.cos(angleY), sinY = Math.sin(angleY);
+      var tiltX = 0.26, cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+
+      var proj = new Array(particles.length);
+      var order = [];
+      var minGX = 1e9, maxGX = -1e9, minGY = 1e9, maxGY = -1e9, gCount = 0;
+
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        var x1 = p.x * cosY + p.z * sinY;
+        var z1 = -p.x * sinY + p.z * cosY;
+        var y2 = p.y * cosX - z1 * sinX;
+        var z2 = p.y * sinX + z1 * cosX;
+
+        var persp = fov / (fov - z2);
+        var sx = cx + x1 * scale * persp;
+        var sy = cy - y2 * scale * persp;
+        var depth = (z2 + 1.2) / 2.4;
+        var pt = { sx: sx, sy: sy, z: z2, r: p.r * persp, depth: Math.max(0.18, Math.min(1, depth)), glioma: p.glioma };
+        proj[i] = pt;
+        order.push(pt);
+
+        if (p.glioma) {
+          if (sx < minGX) minGX = sx;
+          if (sx > maxGX) maxGX = sx;
+          if (sy < minGY) minGY = sy;
+          if (sy > maxGY) maxGY = sy;
+          gCount++;
+        }
+      }
+
+      /* subtle red glow behind glioma region */
+      if (gCount > 0) {
+        var gx = (minGX + maxGX) * 0.5, gy = (minGY + maxGY) * 0.5;
+        var gr = Math.max(maxGX - minGX, maxGY - minGY) * 0.78;
+        var pulse = 0.85 + 0.15 * Math.sin((now || 0) * 0.005);
+        var grad = ctx.createRadialGradient(gx, gy, 2, gx, gy, gr * pulse);
+        grad.addColorStop(0, dark ? 'rgba(255, 82, 82, 0.34)' : 'rgba(220, 38, 38, 0.24)');
+        grad.addColorStop(1, 'rgba(255, 82, 82, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(gx, gy, gr * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      /* draw connecting wireframe lines */
+      ctx.lineWidth = 1;
+      for (var l = 0; l < links.length; l++) {
+        var lk = links[l];
+        var pa2 = proj[lk.a], pb2 = proj[lk.b];
+        var avgD = (pa2.depth + pb2.depth) * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(pa2.sx, pa2.sy);
+        ctx.lineTo(pb2.sx, pb2.sy);
+        if (lk.glioma) {
+          ctx.strokeStyle = cRed;
+          ctx.globalAlpha = 0.25 + avgD * 0.55;
+        } else {
+          ctx.strokeStyle = avgD > 0.52 ? cAccent : cMuted;
+          ctx.globalAlpha = 0.08 + avgD * 0.26;
+        }
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      /* draw depth-sorted brain & red glioma particles */
+      order.sort(function (a, b) { return a.z - b.z; });
+      for (var j = 0; j < order.length; j++) {
+        var q = order[j];
+        ctx.beginPath();
+        ctx.arc(q.sx, q.sy, Math.max(1.1, q.r), 0, Math.PI * 2);
+        if (q.glioma) {
+          ctx.fillStyle = cRed;
+          ctx.globalAlpha = 0.45 + q.depth * 0.55;
+        } else {
+          ctx.fillStyle = q.depth > 0.52 ? cAccent : cMuted;
+          ctx.globalAlpha = 0.16 + q.depth * 0.68;
+        }
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      /* scanning sweep while NN forward pass is running */
+      if (!detected && !reduce) {
+        var scanY = ((now || 0) * 0.14) % H;
+        var sg = ctx.createLinearGradient(0, scanY - 24, 0, scanY + 24);
+        sg.addColorStop(0, 'rgba(140, 153, 255, 0)');
+        sg.addColorStop(0.5, dark ? 'rgba(140, 153, 255, 0.22)' : 'rgba(59, 91, 255, 0.16)');
+        sg.addColorStop(1, 'rgba(140, 153, 255, 0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, scanY - 24, W, 48);
+      }
+
+      /* visual detection bounding box around the red glioma cluster */
+      if (detected && gCount > 0) {
+        var pad = 9;
+        var bx = minGX - pad, by = minGY - pad;
+        var bw = (maxGX - minGX) + pad * 2, bh = (maxGY - minGY) + pad * 2;
+        var corner = Math.min(11, bw * 0.28, bh * 0.28);
+
+        /* subtle red fill + dashed perimeter */
+        ctx.fillStyle = cRedSoft;
+        ctx.fillRect(bx, by, bw, bh);
+
+        ctx.save();
+        ctx.strokeStyle = cRed;
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(bx, by, bw, bh);
+        ctx.restore();
+
+        /* crisp corner brackets */
+        ctx.strokeStyle = cRed;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + corner); ctx.lineTo(bx, by); ctx.lineTo(bx + corner, by);
+        ctx.moveTo(bx + bw - corner, by); ctx.lineTo(bx + bw, by); ctx.lineTo(bx + bw, by + corner);
+        ctx.moveTo(bx, by + bh - corner); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + corner, by + bh);
+        ctx.moveTo(bx + bw - corner, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by + bh - corner);
+        ctx.stroke();
+
+        /* detection label pill above box */
+        var lbl = isEN() ? 'GLIOMA 97%' : 'GLIOME 97%';
+        ctx.font = '500 10px "JetBrains Mono", ui-monospace, monospace';
+        var tw = ctx.measureText(lbl).width + 10;
+        var lx = Math.max(6, Math.min(W - tw - 6, bx));
+        var ly = by > 22 ? by - 19 : by + bh + 5;
+        ctx.fillStyle = cRed;
+        ctx.fillRect(lx, ly, tw, 15);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lbl, lx + 5, ly + 8);
+      }
+    }
+
+    function loop(now) {
+      var dt = Math.min(0.05, (now - lastT) / 1000 || 0.016);
+      lastT = now;
+      angleY += dt * 0.55;
+      draw(now);
+      requestAnimationFrame(loop);
+    }
+
+    size();
+    updateStatus();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { size(); draw(lastT); }).observe(box);
+    else window.addEventListener('resize', function () { size(); draw(lastT); });
+    new MutationObserver(function () { updateStatus(); draw(lastT); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { draw(lastT); }); } catch (e) {}
+
+    if (reduce) { draw(0); return; }
+    requestAnimationFrame(loop);
+  }
+
   document.querySelectorAll('.demo[data-demo="pipe"]').forEach(setupPipe);
   document.querySelectorAll('.nn').forEach(setupNN);
+  setupBrain(document.getElementById('brain-panel'));
   document.querySelectorAll('.demo[data-demo="reg"]').forEach(setupReg);
 })();
 </script>
@@ -1041,8 +1413,12 @@
 (function () {
   try {
     var reduce = false;
-    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-    if (reduce) return;
+    var mobileMQ = null;
+    try {
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mobileMQ = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)');
+    } catch (e) {}
+    if (reduce || (mobileMQ && mobileMQ.matches)) return;
 
     var slots = Array.prototype.slice.call(document.querySelectorAll('[data-agent]'));
     if (!slots.length) return;
@@ -1428,6 +1804,7 @@
         cursors[i].el.style.opacity = '0';
         if (dockDots[i]) {
           dockDots[i].style.background = AGENTS[i].color;
+          dockDots[i].style.color = AGENTS[i].color;
           dockDots[i].classList.add('on');
         }
       });
@@ -1457,7 +1834,7 @@
       setPill(0);
       pillMsg.textContent = getUI().pillScroll;
       if (pillBtn) { pillBtn.remove(); pillBtn = null; }
-      dockDots.forEach(function (d) { d.style.background = ''; d.classList.remove('on'); });
+      dockDots.forEach(function (d) { d.style.background = ''; d.style.color = ''; d.classList.remove('on'); });
       AGENTS.forEach(function (a, i) { runAgent(i, epoch); });
     }
 
@@ -1467,6 +1844,24 @@
       running = [];
       window.scrollTo(0, 0);
       startBuild();
+    }
+
+    function teardown() {
+      epoch++;
+      running.slice().forEach(function (e) { e.cancel(); });
+      running = [];
+      layer.remove();
+      pill.remove();
+      if (dockWrap) dockWrap.innerHTML = '';
+      slots.forEach(function (el) {
+        el._agentTyping = false;
+        if (el._mode === 'type' && el._fullText) el.textContent = el._fullText;
+        el.style.clipPath = '';
+        el.style.visibility = '';
+      });
+    }
+    if (mobileMQ) {
+      try { mobileMQ.addEventListener('change', function (e) { if (e.matches) teardown(); }); } catch (e) {}
     }
 
     startBuild();
@@ -1522,7 +1917,7 @@
       ctx.font = stream.size + 'px "JetBrains Mono", monospace';
       stream.digits.slice(0, stream.length).forEach(function (digit, i) {
         var alpha = (1 - i / stream.length) * (i === 0 ? 0.9 : 0.42);
-        ctx.fillStyle = dark ? 'rgba(140,153,255,' + alpha + ')' : 'rgba(36,51,196,' + alpha + ')';
+        ctx.fillStyle = dark ? 'rgba(140,153,255,' + alpha + ')' : 'rgba(59,91,255,' + alpha + ')';
         ctx.fillText(digit, stream.x, stream.y + i * stream.step);
       });
     });

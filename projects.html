@@ -1,0 +1,2143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Projets · Abdellah Idfath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
+  <style>
+  :root {
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    --bg: #EDEFF6;
+    --surface: #F8F9FD;
+    --fg: #11152B;
+    --muted: #565D7C;
+    --line: #CDD1E2;
+    --accent: #3B5BFF;
+    --accent-fg: #FFFFFF;
+    --accent-soft: #E3E8FF;
+    --signal: #A86A0A;
+    --ok: #1B7F4B;
+    --agent-1: var(--accent);
+    --agent-2: var(--signal);
+    --agent-3: var(--ok);
+    --agent-4: #0F7A6B;
+    --agent-5: #B2386B;
+
+    --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Source Sans 3", "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B0E1D;
+      --surface: #12162A;
+      --fg: #E7E9F6;
+      --muted: #98A0C4;
+      --line: #262C4B;
+      --accent: #8C99FF;
+      --accent-fg: #0B0E1D;
+      --accent-soft: #1B2147;
+      --signal: #F0B545;
+      --ok: #5ED69A;
+      --agent-4: #4FD9C4;
+      --agent-5: #F08FC0;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B0E1D;
+    --surface: #12162A;
+    --fg: #E7E9F6;
+    --muted: #98A0C4;
+    --line: #262C4B;
+    --accent: #8C99FF;
+    --accent-fg: #0B0E1D;
+    --accent-soft: #1B2147;
+    --signal: #F0B545;
+    --ok: #5ED69A;
+    --agent-4: #4FD9C4;
+    --agent-5: #F08FC0;
+    color-scheme: dark;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  :root.theme-transition,
+  :root.theme-transition * { transition: background-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), color 0.45s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.45s cubic-bezier(0.4, 0, 0.2, 1), fill 0.45s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important; }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: max(16px, env(safe-area-inset-top, 0px)); overflow-x: clip; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+  }
+  #binary-rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0.16; }
+  body > header, body > main, body > footer { position: relative; z-index: 1; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap {
+    max-width: 1080px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* top bar */
+  .bar { border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding-block: 14px; flex-wrap: wrap; }
+  .mark { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.02em; color: var(--muted); }
+  .mark b { color: var(--fg); font-weight: 500; }
+  .nav { display: flex; gap: 8px 20px; align-items: center; flex-wrap: wrap; font-family: var(--font-mono); font-size: 13px; }
+  .nav a { color: var(--fg); text-decoration: none; }
+  .nav a:hover { color: var(--accent); }
+  .nav .sw { display: flex; gap: 8px; }
+  .pill-btn {
+    font-family: var(--font-mono); font-size: 12px;
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .pill-btn:hover { color: var(--fg); border-color: var(--muted); }
+  .pill-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* hero */
+  .hero { padding-block: 52px 0; }
+  .hero .wrap-head { padding-bottom: 40px; }
+  .kicker { font-family: var(--font-mono); font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); flex: none; }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 4.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .lede { max-width: 60ch; margin: 0 0 24px; font-size: 1.1rem; color: var(--fg); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+    padding: 10px 16px; border-radius: 6px; text-decoration: none; border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); }
+  .btn.ghost { background: transparent; color: var(--accent); }
+  .btn:hover { filter: brightness(1.08); }
+
+  /* facts strip */
+  .facts { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts div { padding: 16px 20px 16px 0; min-width: 0; }
+  .facts div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .facts dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+  .facts dd { margin: 0; font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+
+  /* controls */
+  .controls { padding-block: 28px; border-bottom: 1px solid var(--line); }
+  .controls-row { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .search-wrap { position: relative; min-width: 220px; flex: 0 1 280px; }
+  .search-input {
+    width: 100%;
+    font-family: var(--font-mono); font-size: 12.5px;
+    background: var(--surface); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 14px;
+  }
+  .search-input::placeholder { color: var(--muted); }
+  .search-input:focus { border-color: var(--accent); }
+  .count-note { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 14px 0 0; font-variant-numeric: tabular-nums; }
+
+  /* sections */
+  .sec { padding-block: 48px; border-bottom: 1px solid var(--line); }
+  .sec .wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; }
+  .label { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+  .sec h2 { font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 22px; text-wrap: balance; }
+  .content { min-width: 0; }
+
+  /* project cards grid */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card.featured { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+  .card.has-viz { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 1.05fr); gap: 18px 24px; align-items: stretch; }
+  .card-info { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 12px; flex-wrap: wrap; }
+
+  /* interactive project animations */
+  .viz-panel {
+    min-width: 0;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .viz-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px 6px 12px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .viz-bar .pill-btn { padding: 2px 10px; font-size: 11px; }
+  .viz-body { flex: 1; display: flex; flex-direction: column; justify-content: center; position: relative; min-height: 190px; }
+  .viz-canvas-wrap { position: relative; width: 100%; height: 205px; }
+  .viz-canvas-wrap canvas { display: block; width: 100%; height: 100%; }
+  .viz-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    margin: 0;
+  }
+  .viz-stats div { padding: 7px 10px; min-width: 0; }
+  .viz-stats div + div { border-left: 1px solid var(--line); }
+  .viz-stats dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .viz-stats dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; color: var(--fg); font-variant-numeric: tabular-nums; }
+
+  /* EmotionText-AI widget */
+  .emo-wrap { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .emo-quote {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    padding: 10px 12px;
+    border-radius: 5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    min-height: 54px;
+  }
+  .emo-tok { display: inline-block; padding: 0 3px; border-radius: 3px; transition: background-color 0.35s, color 0.35s; }
+  .emo-tok.hi-accent { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  .emo-tok.hi-ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); font-weight: 500; }
+  .emo-tok.hi-signal { background: color-mix(in srgb, var(--signal) 18%, transparent); color: var(--signal); font-weight: 500; }
+  .emo-bars { display: grid; gap: 7px; }
+  .emo-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 38px; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .emo-track { height: 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+  .emo-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s; }
+  .emo-row.top { color: var(--fg); font-weight: 500; }
+  .emo-row.top .emo-fill { background: var(--ok); }
+
+  /* FinBank widget */
+  .fb-wrap { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .fb-accounts { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .fb-acc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 9px 11px;
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .fb-acc.pulse-debit { border-color: var(--signal); }
+  .fb-acc.pulse-credit { border-color: var(--ok); }
+  .fb-acc-id { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); display: block; }
+  .fb-acc-bal { font-family: var(--font-mono); font-size: 14px; font-weight: 500; color: var(--fg); font-variant-numeric: tabular-nums; }
+  .fb-arrow { font-family: var(--font-mono); font-size: 11px; color: var(--accent); text-align: center; white-space: nowrap; }
+  .fb-log {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.65;
+    display: grid;
+    gap: 2px;
+  }
+  .fb-line { color: var(--muted); opacity: 0.3; transition: opacity 0.25s, color 0.25s; }
+  .fb-line.on { opacity: 1; color: var(--fg); }
+  .fb-line.ok.on { color: var(--ok); font-weight: 500; }
+  .card h3 { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: -0.015em; margin: 0; line-height: 1.2; }
+  .card h3 a { color: var(--fg); text-decoration: none; }
+  .card h3 a:hover { color: var(--accent); }
+  .badge {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+  }
+  .badge.signal { color: var(--signal); background: color-mix(in srgb, var(--signal) 13%, transparent); }
+  .badge.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); }
+  .card p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--fg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .tags li { font-family: var(--font-mono); font-size: 11.5px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; color: var(--muted); }
+  .card-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .card-foot a { text-decoration: none; font-weight: 500; }
+  .card-foot a:hover { text-decoration: underline; }
+
+  .empty {
+    padding: 36px 20px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+
+  footer { padding-block: 28px 64px; }
+  footer .wrap { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .facts div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .hero { padding-block: 36px 0; }
+    .sec { padding-block: 36px; }
+    .sec .wrap { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .label { margin: 0; }
+    .cards { grid-template-columns: minmax(0, 1fr); }
+    .card.featured { grid-column: auto; }
+    .card.has-viz { grid-template-columns: minmax(0, 1fr); }
+    .search-wrap { flex: 1 1 100%; }
+  }
+  @media (max-width: 480px) {
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .facts div, .facts div + div { padding-left: 0; border-left: 0; }
+    .facts div + div { border-top: 1px solid var(--line); }
+  }
+
+  /* agent builder overlay: five little coding agents click, type titles, and draw UI elements as you scroll */
+  .agent-layer { position: absolute; top: 0; left: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 500; }
+  .agent-cursor { position: absolute; top: 0; left: 0; width: 18px; height: 18px; transition: opacity .35s ease; }
+  .agent-cursor .body { display: block; opacity: 1; transition: opacity .5s ease; }
+  .agent-cursor.resting .body { opacity: .5; animation: agent-rest .45s cubic-bezier(.34,1.56,.64,1); }
+  .agent-cursor:not(.resting) .body { animation: agent-wake .4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes agent-rest { 0% { transform: scale(1); } 45% { transform: scale(.86); } 100% { transform: scale(1); } }
+  @keyframes agent-wake { 0% { transform: scale(.85); } 55% { transform: scale(1.1); } 100% { transform: scale(1); } }
+  .agent-cursor svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.28)); }
+  .agent-cursor .tag { position: absolute; left: 15px; top: 14px; white-space: nowrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; color: var(--accent-fg); }
+  .agent-cursor .ring { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid; opacity: 0; }
+  .agent-cursor .ring.go { animation: agent-ping .5s ease-out; }
+  @media (prefers-reduced-motion: reduce) { .agent-cursor .body, .agent-cursor.resting .body, .agent-cursor:not(.resting) .body { animation: none; } }
+  @keyframes agent-ping { from { transform: scale(.35); opacity: .85; } to { transform: scale(2.3); opacity: 0; } }
+
+  .agent-caret {
+    display: inline-block;
+    width: 2.5px;
+    height: 0.88em;
+    vertical-align: -0.06em;
+    margin-left: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    animation: agent-caret-blink 0.55s steps(1) infinite;
+  }
+  @keyframes agent-caret-blink { 50% { opacity: 0; } }
+
+  .agent-box { position: absolute; top: 0; left: 0; border: 2px solid; border-radius: 6px; box-sizing: border-box; background: color-mix(in srgb, currentColor 7%, transparent); }
+  .agent-box i { position: absolute; width: 7px; height: 7px; border: 2px solid; border-radius: 1px; background: var(--bg); display: block; }
+  .agent-box i.tl { left: -5px; top: -5px; } .agent-box i.tr { right: -5px; top: -5px; }
+  .agent-box i.bl { left: -5px; bottom: -5px; } .agent-box i.br { right: -5px; bottom: -5px; }
+  .agent-box .hd { position: absolute; right: 0; bottom: -20px; white-space: nowrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: .03em; padding: 2px 6px; border-radius: 3px; color: var(--accent-fg); font-variant-numeric: tabular-nums; }
+
+  .agent-dock { display: inline-flex; align-items: center; margin-right: 2px; }
+  .agent-dot { width: 15px; height: 15px; border-radius: 50%; background: var(--line); border: 2px solid var(--bg); margin-left: -5px; transition: background-color .35s ease, transform .35s ease, box-shadow .35s ease; }
+  .agent-dot:first-child { margin-left: 0; }
+  .agent-dot.on { transform: scale(1.18); box-shadow: 0 0 0 1.5px var(--bg), 0 1px 4px color-mix(in srgb, currentColor 28%, transparent); }
+  :root[data-theme="dark"] .agent-dot.on { box-shadow: 0 0 0 1px var(--bg), 0 0 8px -1px color-mix(in srgb, currentColor 65%, transparent); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .agent-dot.on { box-shadow: 0 0 0 1px var(--bg), 0 0 8px -1px color-mix(in srgb, currentColor 65%, transparent); } }
+
+  @media (prefers-reduced-motion: reduce) { .agent-layer, .agent-dock { display: none !important; } }
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) { .agent-layer, .agent-dock { display: none !important; } }
+  </style>
+</head>
+<body>
+<canvas id="binary-rain" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="mark"><a href="index.html" style="color:inherit;text-decoration:none"><b>abdellah-idfath</b> /</a> projets</div>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#ia-ml" data-i18n>IA &amp; ML</a>
+      <a href="#data" data-i18n>Data</a>
+      <a href="#backend" data-i18n>Backend</a>
+      <a href="#web" data-i18n>Full-Stack</a>
+      <a href="https://github.com/Abd0id" target="_blank" rel="noopener">GitHub ↗</a>
+      <span class="agent-dock" id="agent-dock" aria-hidden="true"></span>
+      <span class="sw">
+        <button class="pill-btn" id="lang-btn" type="button" aria-label="English version">EN</button>
+        <button class="pill-btn" id="theme-btn" type="button" data-i18n>Thème</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="top">
+    <div class="wrap wrap-head">
+      <p class="kicker" data-agent="box"><span class="dot" aria-hidden="true"></span><span data-i18n>Archive GitHub · github.com/Abd0id</span></p>
+      <h1 id="top" data-i18n data-agent="type">Projets</h1>
+      <p class="lede" data-i18n data-agent="box">Sélection de mes projets publics sur GitHub : apprentissage profond, pipelines de données, APIs backend en Python et Laravel, et applications web full-stack.</p>
+      <div class="actions" data-agent="box">
+        <a class="btn primary" href="https://github.com/Abd0id?tab=repositories" target="_blank" rel="noopener" data-i18n>Voir tout sur GitHub ↗</a>
+        <a class="btn ghost" href="#catalogue" data-i18n>Parcourir le catalogue</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="facts" data-agent="box">
+        <div><dt data-i18n>Projets listés</dt><dd>20</dd></div>
+        <div><dt data-i18n>Domaines</dt><dd data-i18n>IA · Data · Backend · Web</dd></div>
+        <div><dt data-i18n>Langages clés</dt><dd>Python · PHP · JS · C</dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/Abd0id" target="_blank" rel="noopener">@Abd0id</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="controls" id="catalogue" aria-label="Filtres">
+    <div class="wrap">
+      <div class="controls-row">
+        <div class="filters" role="group" aria-label="Catégories">
+          <button class="pill-btn active" type="button" data-filter="all" data-i18n>Tous</button>
+          <button class="pill-btn" type="button" data-filter="ai" data-i18n>IA &amp; ML</button>
+          <button class="pill-btn" type="button" data-filter="data" data-i18n>Data Engineering</button>
+          <button class="pill-btn" type="button" data-filter="backend" data-i18n>Backend &amp; APIs</button>
+          <button class="pill-btn" type="button" data-filter="web" data-i18n>Full-Stack &amp; Web</button>
+          <button class="pill-btn" type="button" data-filter="core" data-i18n>Fondamentaux</button>
+        </div>
+        <div class="search-wrap">
+          <input class="search-input" id="search-input" type="search" placeholder="Filtrer par nom ou outil..." aria-label="Rechercher un projet">
+        </div>
+      </div>
+      <p class="count-note" id="count-note"></p>
+    </div>
+  </section>
+
+  <section class="sec" id="ia-ml" data-section="ai" aria-labelledby="h-ai">
+    <div class="wrap">
+      <p class="label" data-i18n>IA &amp; ML</p>
+      <div class="content">
+        <h2 id="h-ai" data-i18n data-agent="type">Vision par ordinateur, NLP et apprentissage supervisé</h2>
+        <div class="cards">
+          <article data-agent="box" class="card featured" data-cat="ai" data-search="neurovision ai cnn tensorflow keras streamlit grad-cam irm deep learning computer vision python">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/NeuroVision-AI" target="_blank" rel="noopener">NeuroVision-AI</a></h3>
+              <span class="badge" data-i18n>Deep Learning · Vision</span>
+            </div>
+            <p data-i18n>Solution de vision par ordinateur qui classe des IRM cérébrales en quatre catégories (gliome, méningiome, tumeur hypophysaire, absence de tumeur) via un réseau de neurones convolutif (CNN) et explique ses prédictions avec Grad-CAM.</p>
+            <ul class="tags">
+              <li>Python</li><li>TensorFlow</li><li>Keras</li><li>Grad-CAM</li><li>Streamlit</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-10</span>
+              <a href="https://github.com/Abd0id/NeuroVision-AI" target="_blank" rel="noopener">github.com/Abd0id/NeuroVision-AI ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card featured has-viz" data-cat="ai" data-search="emotiontext ai nlp machine learning text emotion detection classification python jupyter">
+            <div class="card-info">
+              <div class="card-top">
+                <h3><a href="https://github.com/Abd0id/EmotionText-AI" target="_blank" rel="noopener">EmotionText-AI</a></h3>
+                <span class="badge">NLP · ML</span>
+              </div>
+              <p data-i18n>Pipeline de traitement automatique du langage naturel (NLP) et de Machine Learning pour détecter et classifier les émotions à partir de données textuelles.</p>
+              <ul class="tags">
+                <li>Python</li><li>NLP</li><li>Scikit-learn</li><li>Jupyter</li>
+              </ul>
+              <div class="card-foot">
+                <span>2026-12</span>
+                <a href="https://github.com/Abd0id/EmotionText-AI" target="_blank" rel="noopener">github.com/Abd0id/EmotionText-AI ↗</a>
+              </div>
+            </div>
+            <div class="viz-panel" data-viz="emotion">
+              <div class="viz-bar">
+                <span>emotion_classifier.py</span>
+                <button class="pill-btn viz-replay" type="button" data-i18n>Rejouer</button>
+              </div>
+              <div class="viz-body">
+                <div class="emo-wrap">
+                  <div class="emo-quote" data-emo-quote></div>
+                  <div class="emo-bars" data-emo-bars></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="ai" data-search="mental health risk prediction machine learning data science python scikit-learn jupyter">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/mental-health-risk-prediction" target="_blank" rel="noopener">mental-health-risk-prediction</a></h3>
+              <span class="badge" data-i18n>ML · Prédiction</span>
+            </div>
+            <p data-i18n>Modèle de Machine Learning conçu pour prédire les risques liés à la santé mentale à partir d’indicateurs comportementaux et démographiques.</p>
+            <ul class="tags">
+              <li>Python</li><li>Scikit-learn</li><li>Data Science</li><li>Jupyter</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-12</span>
+              <a href="https://github.com/Abd0id/mental-health-risk-prediction" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card featured has-viz" data-cat="ai" data-search="projet segmentation clients clustering classification credit card behavioral python jupyter">
+            <div class="card-info">
+              <div class="card-top">
+                <h3><a href="https://github.com/Abd0id/projet-segmentation-clients" target="_blank" rel="noopener">projet-segmentation-clients</a></h3>
+                <span class="badge" data-i18n>Segmentation · ML</span>
+              </div>
+              <p data-i18n>Solution de segmentation et de classification pour identifier les profils comportementaux de détenteurs de cartes bancaires, repérer les clients à risque et personnaliser les offres.</p>
+              <ul class="tags">
+                <li>Python</li><li>Clustering</li><li>Classification</li><li>Jupyter</li>
+              </ul>
+              <div class="card-foot">
+                <span>2026-10</span>
+                <a href="https://github.com/Abd0id/projet-segmentation-clients" target="_blank" rel="noopener">github.com/Abd0id/projet-segmentation-clients ↗</a>
+              </div>
+            </div>
+            <div class="viz-panel" data-viz="kmeans">
+              <div class="viz-bar">
+                <span>kmeans_segments.py</span>
+                <button class="pill-btn viz-replay" type="button" data-i18n>Rejouer</button>
+              </div>
+              <div class="viz-body">
+                <div class="viz-canvas-wrap"><canvas aria-label="K-Means clustering animation"></canvas></div>
+                <dl class="viz-stats">
+                  <div><dt data-i18n>Itération</dt><dd data-km-iter>0 / 6</dd></div>
+                  <div><dt>Clusters</dt><dd>k = 3</dd></div>
+                  <div><dt data-i18n>État</dt><dd data-km-state>Init</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="ai" data-search="edupredict regression machine learning students exam prediction pandas numpy scikit-learn python">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/EduPredict" target="_blank" rel="noopener">EduPredict</a></h3>
+              <span class="badge" data-i18n>ML · Régression</span>
+            </div>
+            <p data-i18n>Modèle de régression qui anticipe les résultats d’examens à partir des habitudes d’étude afin d’identifier tôt les étudiants en difficulté et orienter l’accompagnement pédagogique.</p>
+            <ul class="tags">
+              <li>Python</li><li>Pandas</li><li>NumPy</li><li>Scikit-learn</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-09</span>
+              <a href="https://github.com/Abd0id/EduPredict" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="data" data-section="data" aria-labelledby="h-data">
+    <div class="wrap">
+      <p class="label" data-i18n>Data</p>
+      <div class="content">
+        <h2 id="h-data" data-i18n data-agent="type">Pipelines ETL et ingénierie des données</h2>
+        <div class="cards">
+          <article data-agent="box" class="card featured has-viz" data-cat="data" data-search="end-to-end azure pipeline cloud data engineering etl ingestion transformation analytics python">
+            <div class="card-info">
+              <div class="card-top">
+                <h3><a href="https://github.com/Abd0id/end-to-end-Azure-pipeline" target="_blank" rel="noopener">end-to-end-Azure-pipeline</a></h3>
+                <span class="badge signal">Cloud · ETL</span>
+              </div>
+              <p data-i18n>Pipeline cloud d’ingénierie des données de bout en bout sur Microsoft Azure pour l’ingestion automatisée, la transformation et l’analytique.</p>
+              <ul class="tags">
+                <li>Microsoft Azure</li><li>Python</li><li>ETL</li><li>Data Pipeline</li>
+              </ul>
+              <div class="card-foot">
+                <span>2026-12</span>
+                <a href="https://github.com/Abd0id/end-to-end-Azure-pipeline" target="_blank" rel="noopener">github.com/Abd0id/end-to-end-Azure-pipeline ↗</a>
+              </div>
+            </div>
+            <div class="viz-panel" data-viz="azure">
+              <div class="viz-bar">
+                <span>azure_medallion.yml</span>
+                <button class="pill-btn viz-replay" type="button" data-i18n>Rejouer</button>
+              </div>
+              <div class="viz-body">
+                <div class="viz-canvas-wrap"><canvas aria-label="Azure medallion pipeline animation"></canvas></div>
+                <dl class="viz-stats">
+                  <div><dt>Bronze</dt><dd data-az-bronze>0 rows</dd></div>
+                  <div><dt>Silver</dt><dd data-az-silver>0 rows</dd></div>
+                  <div><dt>Gold</dt><dd data-az-gold>—</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="data" data-search="datastore360 apache airflow pandas postgresql retail sales data pipeline etl staging core">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/DataStore360" target="_blank" rel="noopener">DataStore360</a></h3>
+              <span class="badge signal">Airflow · ETL</span>
+            </div>
+            <p data-i18n>Pipeline de fiabilisation et de transformation de données de ventes retail orchestré avec Apache Airflow, nettoyé avec Pandas et chargé dans PostgreSQL (schémas staging et core).</p>
+            <ul class="tags">
+              <li>Python</li><li>Apache Airflow</li><li>Pandas</li><li>PostgreSQL</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-09</span>
+              <a href="https://github.com/Abd0id/DataStore360" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="backend" data-section="backend" aria-labelledby="h-backend">
+    <div class="wrap">
+      <p class="label" data-i18n>Backend &amp; APIs</p>
+      <div class="content">
+        <h2 id="h-backend" data-i18n data-agent="type">APIs REST, architecture métier et authentification</h2>
+        <div class="cards">
+          <article data-agent="box" class="card featured has-viz" data-cat="backend" data-search="finbank digital banking backend engine fastapi postgresql sqlalchemy python rest api">
+            <div class="card-info">
+              <div class="card-top">
+                <h3><a href="https://github.com/Abd0id/FinBank" target="_blank" rel="noopener">FinBank</a></h3>
+                <span class="badge ok">FastAPI · Backend</span>
+              </div>
+              <p data-i18n>Moteur backend de banque numérique construit avec FastAPI, PostgreSQL et SQLAlchemy, structuré autour d’une API REST robuste pour la gestion des opérations bancaires.</p>
+              <ul class="tags">
+                <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>REST API</li>
+              </ul>
+              <div class="card-foot">
+                <span>2026-12</span>
+                <a href="https://github.com/Abd0id/FinBank" target="_blank" rel="noopener">github.com/Abd0id/FinBank ↗</a>
+              </div>
+            </div>
+            <div class="viz-panel" data-viz="finbank">
+              <div class="viz-bar">
+                <span>POST /v1/transfers</span>
+                <button class="pill-btn viz-replay" type="button" data-i18n>Rejouer</button>
+              </div>
+              <div class="viz-body">
+                <div class="fb-wrap">
+                  <div class="fb-accounts">
+                    <div class="fb-acc" data-fb-a>
+                      <span class="fb-acc-id">ACC-01</span>
+                      <span class="fb-acc-bal" data-fb-bala>14 500 MAD</span>
+                    </div>
+                    <div class="fb-arrow" data-fb-arrow>1 250 →</div>
+                    <div class="fb-acc" data-fb-b>
+                      <span class="fb-acc-id">ACC-02</span>
+                      <span class="fb-acc-bal" data-fb-balb>3 200 MAD</span>
+                    </div>
+                  </div>
+                  <div class="fb-log">
+                    <span class="fb-line" data-fb-s="0">BEGIN TRANSACTION;</span>
+                    <span class="fb-line" data-fb-s="1">UPDATE accounts SET bal = bal - 1250 WHERE id = 1;</span>
+                    <span class="fb-line" data-fb-s="2">UPDATE accounts SET bal = bal + 1250 WHERE id = 2;</span>
+                    <span class="fb-line ok" data-fb-s="3">COMMIT; → 200 OK (18 ms)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="backend" data-search="fastapi sqlalchemy live coding modular rest api entity dto exception handlers python">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/fastapi-sqlalchemy-live-coding" target="_blank" rel="noopener">fastapi-sqlalchemy-live-coding</a></h3>
+              <span class="badge ok">FastAPI · Architecture</span>
+            </div>
+            <p data-i18n>API REST modulaire avec FastAPI et SQLAlchemy 2.0, incluant le mapping Entity–DTO et une gestion centralisée des exceptions.</p>
+            <ul class="tags">
+              <li>Python</li><li>FastAPI</li><li>SQLAlchemy 2.0</li><li>DTO</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-12</span>
+              <a href="https://github.com/Abd0id/fastapi-sqlalchemy-live-coding" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="backend" data-search="laravel watchlist api sanctum rest api movies authentication php">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/laravel-watchlist-api" target="_blank" rel="noopener">laravel-watchlist-api</a></h3>
+              <span class="badge ok">Laravel · REST API</span>
+            </div>
+            <p data-i18n>API REST sécurisée avec Laravel et Sanctum permettant aux utilisateurs de s’authentifier, créer des listes de films et suivre ce qu’ils souhaitent regarder.</p>
+            <ul class="tags">
+              <li>Laravel</li><li>Sanctum</li><li>PHP</li><li>REST API</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-03</span>
+              <a href="https://github.com/Abd0id/laravel-watchlist-api" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="backend" data-search="securecore mvc auth php custom frameworkless multi role rbac routing">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/securecore-mvc-auth" target="_blank" rel="noopener">securecore-mvc-auth</a></h3>
+              <span class="badge ok">PHP · Sécurité</span>
+            </div>
+            <p data-i18n>Système d’authentification multi-rôles en PHP MVC développé sans framework, avec connexion sécurisée, contrôle d’accès par rôle (RBAC) et routage protégé.</p>
+            <ul class="tags">
+              <li>PHP 8</li><li>MVC</li><li>RBAC</li><li>Auth</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-01</span>
+              <a href="https://github.com/Abd0id/securecore-mvc-auth" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="backend" data-search="php oop payment system console pdo mysql clients orders">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/php-oop-payment-system" target="_blank" rel="noopener">php-oop-payment-system</a></h3>
+              <span class="badge ok">PHP · OOP</span>
+            </div>
+            <p data-i18n>Application console en PHP orienté objet pour gérer les clients, les commandes et plusieurs moyens de paiement avec PDO et MySQL.</p>
+            <ul class="tags">
+              <li>PHP</li><li>OOP</li><li>PDO</li><li>MySQL</li>
+            </ul>
+            <div class="card-foot">
+              <span>2025-12</span>
+              <a href="https://github.com/Abd0id/php-oop-payment-system" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="web" data-section="web" aria-labelledby="h-web">
+    <div class="wrap">
+      <p class="label" data-i18n>Full-Stack &amp; Web</p>
+      <div class="content">
+        <h2 id="h-web" data-i18n data-agent="type">Applications web complètes et interfaces interactives</h2>
+        <div class="cards">
+          <article data-agent="box" class="card featured" data-cat="web" data-search="freelancer management platform laravel blade fullstack rbac deliverables payments analytics dashboard">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/freelancer-management-platform" target="_blank" rel="noopener">freelancer-management-platform</a></h3>
+              <span class="badge" data-i18n>Full-Stack · Laravel</span>
+            </div>
+            <p data-i18n>Application web full-stack de gestion de freelances, projets, livrables et paiements, intégrant authentification, contrôle d’accès par rôle (RBAC) et tableau de bord analytique.</p>
+            <ul class="tags">
+              <li>Laravel</li><li>Blade</li><li>PHP</li><li>RBAC</li><li>Dashboard</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-03</span>
+              <a href="https://github.com/Abd0id/freelancer-management-platform" target="_blank" rel="noopener">github.com/Abd0id/freelancer-management-platform ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card featured has-viz" data-cat="web" data-search="easycoloc roommate management laravel mvc blade shared housing expenses">
+            <div class="card-info">
+              <div class="card-top">
+                <h3><a href="https://github.com/Abd0id/easycoloc-roommate-management" target="_blank" rel="noopener">easycoloc-roommate-management</a></h3>
+                <span class="badge">Laravel · MVC</span>
+              </div>
+              <p data-i18n>Application web Laravel MVC dédiée à la gestion des dépenses en colocation avec calcul automatique de « qui doit combien à qui ».</p>
+              <ul class="tags">
+                <li>Laravel</li><li>Blade</li><li>MVC</li><li>MySQL</li>
+              </ul>
+              <div class="card-foot">
+                <span>2026-02</span>
+                <a href="https://github.com/Abd0id/easycoloc-roommate-management" target="_blank" rel="noopener">github.com/Abd0id/easycoloc-roommate-management ↗</a>
+              </div>
+            </div>
+            <div class="viz-panel" data-viz="coloc">
+              <div class="viz-bar">
+                <span>settle_debts.php</span>
+                <button class="pill-btn viz-replay" type="button" data-i18n>Rejouer</button>
+              </div>
+              <div class="viz-body">
+                <div class="viz-canvas-wrap"><canvas aria-label="Debt simplification graph animation"></canvas></div>
+                <dl class="viz-stats">
+                  <div><dt data-i18n>Dettes</dt><dd>5</dd></div>
+                  <div><dt data-i18n>Virements</dt><dd data-cl-edges>5 → 2</dd></div>
+                  <div><dt data-i18n>État</dt><dd data-cl-state>Brut</dd></div>
+                </dl>
+              </div>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="web" data-search="library management laravel mvc blade books members borrowings returns">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/library-management-laravel" target="_blank" rel="noopener">library-management-laravel</a></h3>
+              <span class="badge">Laravel · MVC</span>
+            </div>
+            <p data-i18n>Application Laravel MVC pour gérer les livres, les adhérents, les emprunts et les retours au sein d’une bibliothèque municipale.</p>
+            <ul class="tags">
+              <li>Laravel</li><li>Blade</li><li>PHP</li><li>CRUD</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-01</span>
+              <a href="https://github.com/Abd0id/library-management-laravel" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="web" data-search="digital garden php oop mysql bootstrap notes themes workspace">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/digital-garden-php-oop" target="_blank" rel="noopener">digital-garden-php-oop</a></h3>
+              <span class="badge">PHP 8 · OOP</span>
+            </div>
+            <p data-i18n>Espace personnel minimaliste de prise de notes et gestion de thèmes en PHP 8 orienté objet, refactorisé d’une base procédurale vers une architecture modulaire.</p>
+            <ul class="tags">
+              <li>PHP 8</li><li>OOP</li><li>MySQL</li><li>Bootstrap</li>
+            </ul>
+            <div class="card-foot">
+              <span>2025-12</span>
+              <a href="https://github.com/Abd0id/digital-garden-php-oop" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="web" data-search="office staff dashboard css javascript employee assignments zones responsive ui">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/office-staff-dashboard" target="_blank" rel="noopener">office-staff-dashboard</a></h3>
+              <span class="badge">Frontend · UI</span>
+            </div>
+            <p data-i18n>Application web interactive de gestion des affectations d’employés par zones de bureau, avec interface responsive et fonctionnalités dynamiques.</p>
+            <ul class="tags">
+              <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Responsive UI</li>
+            </ul>
+            <div class="card-foot">
+              <span>2025-12</span>
+              <a href="https://github.com/Abd0id/office-staff-dashboard" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="web" data-search="quizy interactive navigation javascript quiz questions results">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/Quizy-interactive-navigation" target="_blank" rel="noopener">Quizy-interactive-navigation</a></h3>
+              <span class="badge">JavaScript</span>
+            </div>
+            <p data-i18n>Application de quiz interactive permettant d’afficher les questions, naviguer entre les étapes et consulter les résultats finaux.</p>
+            <ul class="tags">
+              <li>JavaScript</li><li>HTML</li><li>CSS</li>
+            </ul>
+            <div class="card-foot">
+              <span>2025-11</span>
+              <a href="https://github.com/Abd0id/Quizy-interactive-navigation" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="core" data-section="core" aria-labelledby="h-core">
+    <div class="wrap">
+      <p class="label" data-i18n>Fondamentaux</p>
+      <div class="content">
+        <h2 id="h-core" data-i18n data-agent="type">Programmation système et bases Python</h2>
+        <div class="cards">
+          <article data-agent="box" class="card" data-cat="core" data-search="pydiag python jupyter student grade management diagnostic fundamentals">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/PyDiag" target="_blank" rel="noopener">PyDiag</a></h3>
+              <span class="badge signal">Python</span>
+            </div>
+            <p data-i18n>Mini-projet Python progressif de gestion des notes d’étudiants conçu pour valider la maîtrise des fondamentaux du langage.</p>
+            <ul class="tags">
+              <li>Python</li><li>Jupyter</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-09</span>
+              <a href="https://github.com/Abd0id/PyDiag" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+
+          <article data-agent="box" class="card" data-cat="core" data-search="mini shopping system c console app virtual balance client profile products">
+            <div class="card-top">
+              <h3><a href="https://github.com/Abd0id/Mini-Shopping-System-C-Console-App" target="_blank" rel="noopener">Mini-Shopping-System-C-Console-App</a></h3>
+              <span class="badge signal">Langage C</span>
+            </div>
+            <p data-i18n>Application console en langage C pour gérer un système d’achat client : création de profil, gestion d’un solde virtuel, consultation des produits et débit automatique.</p>
+            <ul class="tags">
+              <li>C</li><li>Console</li><li>Algorithmique</li>
+            </ul>
+            <div class="card-foot">
+              <span>2026-02</span>
+              <a href="https://github.com/Abd0id/Mini-Shopping-System-C-Console-App" target="_blank" rel="noopener">Repository ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="empty-sec" hidden>
+    <div class="wrap">
+      <p class="label" data-i18n>Résultat</p>
+      <div class="content">
+        <div class="empty" data-i18n>Aucun projet ne correspond à ce filtre.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n>Abdellah Idfath · Archive de projets</span>
+    <span>github.com/Abd0id</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var EN = {
+    "IA &amp; ML": "AI &amp; ML",
+    "IA & ML": "AI & ML",
+    "Data": "Data",
+    "Backend": "Backend",
+    "Full-Stack": "Full-Stack",
+    "Thème": "Theme",
+    "Archive GitHub · github.com/Abd0id": "GitHub archive · github.com/Abd0id",
+    "Projets": "Projects",
+    "Sélection de mes projets publics sur GitHub : apprentissage profond, pipelines de données, APIs backend en Python et Laravel, et applications web full-stack.": "A curated selection of my public GitHub projects: deep learning, data pipelines, Python and Laravel backend APIs, and full-stack web applications.",
+    "Voir tout sur GitHub ↗": "View all on GitHub ↗",
+    "Parcourir le catalogue": "Browse catalog",
+    "Projets listés": "Listed projects",
+    "Domaines": "Domains",
+    "IA · Data · Backend · Web": "AI · Data · Backend · Web",
+    "Langages clés": "Core languages",
+    "Tous": "All",
+    "Data Engineering": "Data Engineering",
+    "Backend &amp; APIs": "Backend &amp; APIs",
+    "Backend & APIs": "Backend & APIs",
+    "Full-Stack &amp; Web": "Full-Stack &amp; Web",
+    "Full-Stack & Web": "Full-Stack & Web",
+    "Fondamentaux": "Fundamentals",
+    "Vision par ordinateur, NLP et apprentissage supervisé": "Computer vision, NLP, and supervised learning",
+    "Deep Learning · Vision": "Deep Learning · Vision",
+    "Solution de vision par ordinateur qui classe des IRM cérébrales en quatre catégories (gliome, méningiome, tumeur hypophysaire, absence de tumeur) via un réseau de neurones convolutif (CNN) et explique ses prédictions avec Grad-CAM.": "Computer vision solution that classifies brain MRI scans into four categories (glioma, meningioma, pituitary tumor, no tumor) using a convolutional neural network (CNN) and explains predictions with Grad-CAM.",
+    "Pipeline de traitement automatique du langage naturel (NLP) et de Machine Learning pour détecter et classifier les émotions à partir de données textuelles.": "NLP and Machine Learning pipeline for detecting and classifying emotions from text data.",
+    "ML · Prédiction": "ML · Prediction",
+    "Modèle de Machine Learning conçu pour prédire les risques liés à la santé mentale à partir d’indicateurs comportementaux et démographiques.": "Machine Learning model for predicting mental health risk from behavioral and demographic indicators.",
+    "Segmentation · ML": "Segmentation · ML",
+    "Solution de segmentation et de classification pour identifier les profils comportementaux de détenteurs de cartes bancaires, repérer les clients à risque et personnaliser les offres.": "Segmentation and classification solution to identify behavioral profiles of credit card holders, spot high-risk customers early, and personalize offers.",
+    "ML · Régression": "ML · Regression",
+    "Modèle de régression qui anticipe les résultats d’examens à partir des habitudes d’étude afin d’identifier tôt les étudiants en difficulté et orienter l’accompagnement pédagogique.": "Regression model that anticipates exam results from study habits to identify at-risk students early and guide academic support.",
+    "Pipelines ETL et ingénierie des données": "ETL pipelines and data engineering",
+    "Pipeline cloud d’ingénierie des données de bout en bout sur Microsoft Azure pour l’ingestion automatisée, la transformation et l’analytique.": "End-to-end cloud data engineering pipeline on Microsoft Azure for automated ingestion, transformation, and analytics.",
+    "Pipeline de fiabilisation et de transformation de données de ventes retail orchestré avec Apache Airflow, nettoyé avec Pandas et chargé dans PostgreSQL (schémas staging et core).": "Retail sales data pipeline orchestrated with Apache Airflow, cleaned and transformed with Pandas, and loaded into PostgreSQL (staging and core schemas).",
+    "APIs REST, architecture métier et authentification": "REST APIs, domain architecture, and authentication",
+    "Moteur backend de banque numérique construit avec FastAPI, PostgreSQL et SQLAlchemy, structuré autour d’une API REST robuste pour la gestion des opérations bancaires.": "Digital banking backend engine built with FastAPI, PostgreSQL, and SQLAlchemy, structured around a clean REST API for banking operations.",
+    "API REST modulaire avec FastAPI et SQLAlchemy 2.0, incluant le mapping Entity–DTO et une gestion centralisée des exceptions.": "Modular REST API with FastAPI and SQLAlchemy 2.0 featuring Entity–DTO mapping and centralized exception handlers.",
+    "API REST sécurisée avec Laravel et Sanctum permettant aux utilisateurs de s’authentifier, créer des listes de films et suivre ce qu’ils souhaitent regarder.": "Secure REST API built with Laravel and Sanctum letting users authenticate, create movie lists, and track films to watch.",
+    "PHP · Sécurité": "PHP · Security",
+    "Système d’authentification multi-rôles en PHP MVC développé sans framework, avec connexion sécurisée, contrôle d’accès par rôle (RBAC) et routage protégé.": "Custom framework-free PHP MVC multi-role authentication system with secure login, role-based access control (RBAC), and protected routing.",
+    "Application console en PHP orienté objet pour gérer les clients, les commandes et plusieurs moyens de paiement avec PDO et MySQL.": "Object-oriented PHP console application for managing clients, orders, and multiple payment methods using PDO and MySQL.",
+    "Applications web complètes et interfaces interactives": "Full-stack web apps and interactive interfaces",
+    "Full-Stack · Laravel": "Full-Stack · Laravel",
+    "Application web full-stack de gestion de freelances, projets, livrables et paiements, intégrant authentification, contrôle d’accès par rôle (RBAC) et tableau de bord analytique.": "Full-stack web application for managing freelancers, projects, deliverables, and payments, featuring authentication, RBAC, and dashboard analytics.",
+    "Application web Laravel MVC dédiée à la gestion des dépenses en colocation avec calcul automatique de « qui doit combien à qui ».": "Laravel MVC web application for managing shared housing expenses and automatically calculating who owes what to whom.",
+    "Application Laravel MVC pour gérer les livres, les adhérents, les emprunts et les retours au sein d’une bibliothèque municipale.": "Laravel MVC web application for managing books, members, borrowings, and returns in a municipal library.",
+    "Espace personnel minimaliste de prise de notes et gestion de thèmes en PHP 8 orienté objet, refactorisé d’une base procédurale vers une architecture modulaire.": "Minimalist note and theme workspace in object-oriented PHP 8, refactored from a procedural codebase into a clean modular architecture.",
+    "Application web interactive de gestion des affectations d’employés par zones de bureau, avec interface responsive et fonctionnalités dynamiques.": "Interactive web app for managing employee assignments across office zones with a responsive UI and dynamic features.",
+    "Application de quiz interactive permettant d’afficher les questions, naviguer entre les étapes et consulter les résultats finaux.": "Interactive quiz application displaying questions, step navigation, and final results.",
+    "Programmation système et bases Python": "Systems programming and Python fundamentals",
+    "Mini-projet Python progressif de gestion des notes d’étudiants conçu pour valider la maîtrise des fondamentaux du langage.": "Progressive Python student grade management project designed to verify mastery of Python fundamentals.",
+    "Application console en langage C pour gérer un système d’achat client : création de profil, gestion d’un solde virtuel, consultation des produits et débit automatique.": "C console application for a simplified client shopping system with profile creation, virtual balance management, product browsing, and automatic checkout.",
+    "Résultat": "Result",
+    "Aucun projet ne correspond à ce filtre.": "No projects match this filter.",
+    "Abdellah Idfath · Archive de projets": "Abdellah Idfath · Project archive",
+    "Rejouer": "Replay",
+    "Itération": "Iteration",
+    "État": "Status",
+    "Dettes": "Debts",
+    "Virements": "Transfers"
+  };
+
+  var root = document.documentElement;
+  var langBtn = document.getElementById('lang-btn');
+  var themeBtn = document.getElementById('theme-btn');
+  var searchInput = document.getElementById('search-input');
+  var countNote = document.getElementById('count-note');
+  var emptySec = document.getElementById('empty-sec');
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.sec[data-section]'));
+
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  nodes.forEach(function (n) { n._fr = n.innerHTML; });
+
+  var lang = 'fr';
+  var activeFilter = 'all';
+
+  function updateCount(visible) {
+    if (lang === 'en') {
+      countNote.textContent = visible + ' / ' + cards.length + ' projects shown';
+    } else {
+      countNote.textContent = visible + ' / ' + cards.length + ' projets affichés';
+    }
+  }
+
+  function applyFilter() {
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var totalVisible = 0;
+
+    sections.forEach(function (sec) {
+      var secVisible = 0;
+      sec.querySelectorAll('.card').forEach(function (card) {
+        var catMatch = activeFilter === 'all' || card.getAttribute('data-cat') === activeFilter;
+        var text = (card.getAttribute('data-search') || '') + ' ' + card.textContent.toLowerCase();
+        var qMatch = !q || text.indexOf(q) !== -1;
+        var show = catMatch && qMatch;
+        card.hidden = !show;
+        if (show) { secVisible++; totalVisible++; }
+      });
+      sec.hidden = secVisible === 0;
+    });
+
+    emptySec.hidden = totalVisible > 0;
+    updateCount(totalVisible);
+    if (window.__wakeAgents) window.__wakeAgents();
+  }
+
+  function applyLang(l) {
+    lang = l;
+    root.lang = l;
+    document.title = l === 'en' ? 'Projects · Abdellah Idfath' : 'Projets · Abdellah Idfath';
+    nodes.forEach(function (n) {
+      var val = (l === 'en' && EN[n._fr]) ? EN[n._fr] : n._fr;
+      if (n.getAttribute('data-agent') === 'type') {
+        n._fullText = val;
+        if (!n._agentTyping) n.innerHTML = val;
+      } else {
+        n.innerHTML = val;
+      }
+    });
+    langBtn.textContent = l === 'en' ? 'FR' : 'EN';
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Version française' : 'English version');
+    searchInput.placeholder = l === 'en' ? 'Filter by name or stack...' : 'Filtrer par nom ou outil...';
+    applyFilter();
+  }
+
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'dark' || t === 'light') root.setAttribute('data-theme', t);
+    var saved = localStorage.getItem('lang');
+    if (saved === 'en') applyLang('en');
+    else applyFilter();
+  } catch (e) {
+    applyFilter();
+  }
+
+  var themeTimer;
+  themeBtn.addEventListener('click', function () {
+    var current = root.getAttribute('data-theme');
+    if (!current) current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var applyTheme = function () {
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    };
+    if (!reduceMotion && document.startViewTransition) {
+      document.startViewTransition(applyTheme);
+    } else {
+      if (!reduceMotion) {
+        root.classList.add('theme-transition');
+        clearTimeout(themeTimer);
+        themeTimer = setTimeout(function () { root.classList.remove('theme-transition'); }, 450);
+      }
+      applyTheme();
+    }
+  });
+
+  langBtn.addEventListener('click', function () {
+    var next = lang === 'fr' ? 'en' : 'fr';
+    applyLang(next);
+    try { localStorage.setItem('lang', next); } catch (e) {}
+  });
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeFilter = btn.getAttribute('data-filter');
+      filterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', applyFilter);
+})();
+</script>
+
+<script>
+(function () {
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function isEN() { return document.documentElement.lang === 'en'; }
+
+  function whenVisible(el, fn) {
+    var done = false;
+    function fire() { if (!done) { done = true; fn(); } }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fire(); }
+      }, { threshold: 0.25 });
+      io.observe(el);
+    } else {
+      fire();
+    }
+  }
+
+  function onThemeOrLang(fn) {
+    new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', fn); } catch (e) {}
+  }
+
+  function sizeCanvas(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var r = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(r.width));
+    var h = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h };
+  }
+
+  /* 1. EmotionText-AI: token attention + softmax bars */
+  (function setupEmotion() {
+    var panel = document.querySelector('[data-viz="emotion"]');
+    if (!panel) return;
+    var quoteEl = panel.querySelector('[data-emo-quote]');
+    var barsEl = panel.querySelector('[data-emo-bars]');
+    var btn = panel.querySelector('.viz-replay');
+
+    var SAMPLES = [
+      {
+        fr: [
+          { t: 'Le modèle a', h: '' }, { t: 'dépassé', h: 'hi-ok' }, { t: 'toutes nos attentes,', h: '' },
+          { t: 'superbe', h: 'hi-ok' }, { t: 'résultat !', h: 'hi-ok' }
+        ],
+        en: [
+          { t: 'The model', h: '' }, { t: 'exceeded', h: 'hi-ok' }, { t: 'every expectation,', h: '' },
+          { t: 'amazing', h: 'hi-ok' }, { t: 'result!', h: 'hi-ok' }
+        ],
+        scores: [0.87, 0.08, 0.04, 0.01]
+      },
+      {
+        fr: [
+          { t: 'Je ne m’attendais', h: 'hi-accent' }, { t: 'vraiment pas', h: 'hi-accent' },
+          { t: 'à une réponse aussi', h: '' }, { t: 'rapide !', h: 'hi-accent' }
+        ],
+        en: [
+          { t: 'I', h: '' }, { t: 'genuinely', h: 'hi-accent' }, { t: 'did not expect', h: 'hi-accent' },
+          { t: 'such a fast', h: '' }, { t: 'turnaround!', h: 'hi-accent' }
+        ],
+        scores: [0.16, 0.76, 0.06, 0.02]
+      },
+      {
+        fr: [
+          { t: 'Encore une', h: '' }, { t: 'panne', h: 'hi-signal' }, { t: 'en production,', h: '' },
+          { t: 'franchement frustrant.', h: 'hi-signal' }
+        ],
+        en: [
+          { t: 'Another', h: '' }, { t: 'outage', h: 'hi-signal' }, { t: 'in production,', h: '' },
+          { t: 'really frustrating.', h: 'hi-signal' }
+        ],
+        scores: [0.02, 0.05, 0.11, 0.82]
+      }
+    ];
+    var LABELS_FR = ['Joie', 'Surprise', 'Neutre', 'Colère'];
+    var LABELS_EN = ['Joy', 'Surprise', 'Neutral', 'Anger'];
+
+    var idx = 0, timers = [];
+    function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+    function render(sampleIdx, instant) {
+      var s = SAMPLES[sampleIdx];
+      var toks = isEN() ? s.en : s.fr;
+      var labels = isEN() ? LABELS_EN : LABELS_FR;
+      var maxScore = Math.max.apply(null, s.scores);
+
+      quoteEl.innerHTML = toks.map(function (item) {
+        return '<span class="emo-tok' + (instant && item.h ? ' ' + item.h : '') + '" data-hi="' + item.h + '">' + item.t + '</span>';
+      }).join(' ');
+
+      barsEl.innerHTML = labels.map(function (lbl, i) {
+        var pct = Math.round(s.scores[i] * 100);
+        var isTop = s.scores[i] === maxScore;
+        return '<div class="emo-row' + (instant && isTop ? ' top' : '') + '" data-top="' + (isTop ? '1' : '0') + '">' +
+          '<span>' + lbl + '</span>' +
+          '<div class="emo-track"><div class="emo-fill" data-pct="' + pct + '" style="width:' + (instant ? pct : 0) + '%"></div></div>' +
+          '<span data-val>' + (instant ? pct + '%' : '0%') + '</span>' +
+        '</div>';
+      }).join('');
+
+      if (!instant) {
+        timers.push(setTimeout(function () {
+          quoteEl.querySelectorAll('.emo-tok').forEach(function (el) {
+            var hi = el.getAttribute('data-hi');
+            if (hi) el.classList.add(hi);
+          });
+        }, 260));
+        timers.push(setTimeout(function () {
+          barsEl.querySelectorAll('.emo-row').forEach(function (row) {
+            var fill = row.querySelector('.emo-fill');
+            var pct = fill.getAttribute('data-pct');
+            fill.style.width = pct + '%';
+            row.querySelector('[data-val]').textContent = pct + '%';
+            if (row.getAttribute('data-top') === '1') row.classList.add('top');
+          });
+        }, 420));
+      }
+    }
+
+    function play() {
+      clearTimers();
+      render(idx, reduced);
+      if (reduced) return;
+      timers.push(setTimeout(function () {
+        idx = (idx + 1) % SAMPLES.length;
+        render(idx, false);
+        timers.push(setTimeout(function () {
+          idx = (idx + 1) % SAMPLES.length;
+          render(idx, false);
+        }, 2400));
+      }, 2400));
+    }
+
+    onThemeOrLang(function () { render(idx, true); });
+    if (reduced) { btn.hidden = true; render(0, true); return; }
+    btn.addEventListener('click', function () { idx = (idx + 1) % SAMPLES.length; play(); });
+    whenVisible(panel, play);
+  })();
+
+  /* 2. projet-segmentation-clients: K-Means clustering convergence */
+  (function setupKMeans() {
+    var panel = document.querySelector('[data-viz="kmeans"]');
+    if (!panel) return;
+    var canvas = panel.querySelector('canvas');
+    var iterEl = panel.querySelector('[data-km-iter]');
+    var stateEl = panel.querySelector('[data-km-state]');
+    var btn = panel.querySelector('.viz-replay');
+
+    var PTS = [
+      [0.14,0.72],[0.18,0.80],[0.21,0.68],[0.16,0.62],[0.24,0.75],[0.28,0.84],[0.12,0.76],[0.22,0.86],[0.19,0.70],[0.26,0.66],[0.15,0.83],[0.29,0.73],[0.23,0.79],[0.17,0.74],
+      [0.48,0.28],[0.52,0.22],[0.45,0.34],[0.56,0.31],[0.50,0.39],[0.42,0.25],[0.58,0.24],[0.47,0.19],[0.54,0.36],[0.49,0.29],[0.60,0.30],[0.44,0.31],[0.53,0.26],[0.51,0.17],
+      [0.78,0.64],[0.83,0.71],[0.75,0.58],[0.86,0.62],[0.81,0.77],[0.72,0.69],[0.88,0.74],[0.79,0.54],[0.84,0.66],[0.76,0.73],[0.82,0.60],[0.89,0.67],[0.74,0.63],[0.85,0.79]
+    ];
+    var INIT_C = [[0.46, 0.56], [0.54, 0.52], [0.49, 0.44]];
+
+    function runSteps() {
+      var steps = [];
+      var cents = INIT_C.map(function (c) { return [c[0], c[1]]; });
+      steps.push({ cents: cents.map(function (c) { return [c[0], c[1]]; }), assign: PTS.map(function () { return -1; }) });
+      for (var it = 0; it < 6; it++) {
+        var assign = PTS.map(function (p) {
+          var best = 0, bd = 1e9;
+          for (var k = 0; k < 3; k++) {
+            var d = (p[0] - cents[k][0]) * (p[0] - cents[k][0]) + (p[1] - cents[k][1]) * (p[1] - cents[k][1]);
+            if (d < bd) { bd = d; best = k; }
+          }
+          return best;
+        });
+        var nextC = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+        PTS.forEach(function (p, i) { var k = assign[i]; nextC[k][0] += p[0]; nextC[k][1] += p[1]; nextC[k][2]++; });
+        cents = nextC.map(function (c, k) { return c[2] ? [c[0] / c[2], c[1] / c[2]] : cents[k]; });
+        steps.push({ cents: cents.map(function (c) { return [c[0], c[1]]; }), assign: assign });
+      }
+      return steps;
+    }
+
+    var STEPS = runSteps();
+    var curStep = 0, raf = 0;
+
+    function draw(stepFloat) {
+      var s = sizeCanvas(canvas), ctx = s.ctx, w = s.w, h = s.h;
+      var pad = 22;
+      var cols = [cssVar('--accent'), cssVar('--signal'), cssVar('--ok')];
+      var muted = cssVar('--muted');
+      var line = cssVar('--line');
+      var bg = cssVar('--bg');
+
+      ctx.clearRect(0, 0, w, h);
+      /* subtle grid */
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 1;
+      for (var g = 0; g <= 4; g++) {
+        var gx = pad + (w - pad * 2) * (g / 4);
+        var gy = pad + (h - pad * 2) * (g / 4);
+        ctx.beginPath(); ctx.moveTo(gx, pad); ctx.lineTo(gx, h - pad); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad, gy); ctx.lineTo(w - pad, gy); ctx.stroke();
+      }
+
+      var idx = Math.min(STEPS.length - 1, Math.floor(stepFloat));
+      var nextIdx = Math.min(STEPS.length - 1, idx + 1);
+      var frac = stepFloat - idx;
+      var assign = STEPS[nextIdx].assign;
+
+      function px(x) { return pad + x * (w - pad * 2); }
+      function py(y) { return h - pad - y * (h - pad * 2); }
+
+      /* points */
+      PTS.forEach(function (p, i) {
+        var k = stepFloat < 0.35 ? -1 : assign[i];
+        ctx.beginPath();
+        ctx.arc(px(p[0]), py(p[1]), 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = k >= 0 ? cols[k] : muted;
+        ctx.globalAlpha = k >= 0 ? 0.85 : 0.45;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      /* centroid trails + markers */
+      for (var k = 0; k < 3; k++) {
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = cols[k];
+        ctx.lineWidth = 1.5;
+        for (var j = 0; j <= idx; j++) {
+          var c = STEPS[j].cents[k];
+          if (j === 0) ctx.moveTo(px(c[0]), py(c[1]));
+          else ctx.lineTo(px(c[0]), py(c[1]));
+        }
+        var c0 = STEPS[idx].cents[k], c1 = STEPS[nextIdx].cents[k];
+        var cx = c0[0] + (c1[0] - c0[0]) * frac;
+        var cy = c0[1] + (c1[1] - c0[1]) * frac;
+        ctx.lineTo(px(cx), py(cy));
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.beginPath();
+        ctx.arc(px(cx), py(cy), 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = cols[k];
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px(cx), py(cy), 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = cols[k];
+        ctx.fill();
+      }
+
+      var dispIter = Math.min(6, Math.round(stepFloat));
+      iterEl.textContent = dispIter + ' / 6';
+      if (dispIter >= 6) stateEl.textContent = isEN() ? 'Converged ✓' : 'Convergé ✓';
+      else if (dispIter === 0) stateEl.textContent = 'Init';
+      else stateEl.textContent = isEN() ? 'Fitting...' : 'Ajustement...';
+    }
+
+    function play() {
+      cancelAnimationFrame(raf);
+      var start = performance.now();
+      var dur = 3200;
+      function tick(now) {
+        var t = Math.min(1, (now - start) / dur);
+        curStep = t * (STEPS.length - 1);
+        draw(curStep);
+        if (t < 1) raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    onThemeOrLang(function () { draw(curStep); });
+    window.addEventListener('resize', function () { draw(curStep); });
+    if (reduced) { btn.hidden = true; curStep = STEPS.length - 1; draw(curStep); return; }
+    btn.addEventListener('click', play);
+    whenVisible(panel, play);
+  })();
+
+  /* 3. end-to-end-Azure-pipeline: Medallion cloud flow */
+  (function setupAzure() {
+    var panel = document.querySelector('[data-viz="azure"]');
+    if (!panel) return;
+    var canvas = panel.querySelector('canvas');
+    var bEl = panel.querySelector('[data-az-bronze]');
+    var sEl = panel.querySelector('[data-az-silver]');
+    var gEl = panel.querySelector('[data-az-gold]');
+    var btn = panel.querySelector('.viz-replay');
+
+    var STAGES = ['Ingest', 'Bronze', 'Silver', 'Gold'];
+    var progress = 0, raf = 0;
+
+    function draw(p) {
+      var s = sizeCanvas(canvas), ctx = s.ctx, w = s.w, h = s.h;
+      var accent = cssVar('--accent'), signal = cssVar('--signal'), ok = cssVar('--ok');
+      var fg = cssVar('--fg'), muted = cssVar('--muted'), line = cssVar('--line'), surf = cssVar('--surface');
+
+      ctx.clearRect(0, 0, w, h);
+      var padX = Math.max(38, w * 0.11);
+      var cy = h * 0.5;
+      var xs = STAGES.map(function (_, i) { return padX + (w - padX * 2) * (i / 3); });
+      var nodeR = w < 360 ? 22 : 26;
+
+      /* connectors */
+      for (var i = 0; i < 3; i++) {
+        ctx.beginPath();
+        ctx.moveTo(xs[i] + nodeR, cy);
+        ctx.lineTo(xs[i + 1] - nodeR, cy);
+        ctx.strokeStyle = line;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        var segP = Math.max(0, Math.min(1, p * 3 - i));
+        if (segP > 0) {
+          ctx.beginPath();
+          ctx.moveTo(xs[i] + nodeR, cy);
+          ctx.lineTo(xs[i] + nodeR + (xs[i + 1] - xs[i] - nodeR * 2) * segP, cy);
+          ctx.strokeStyle = i === 2 ? ok : (i === 1 ? accent : signal);
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          if (segP < 1) {
+            var px = xs[i] + nodeR + (xs[i + 1] - xs[i] - nodeR * 2) * segP;
+            ctx.beginPath();
+            ctx.arc(px, cy, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = i === 2 ? ok : (i === 1 ? accent : signal);
+            ctx.fill();
+          }
+        }
+      }
+
+      /* nodes */
+      STAGES.forEach(function (name, i) {
+        var reached = p >= i / 3;
+        var col = i === 3 ? ok : (i === 2 ? accent : (i === 1 ? signal : muted));
+        ctx.beginPath();
+        ctx.arc(xs[i], cy, nodeR, 0, Math.PI * 2);
+        ctx.fillStyle = surf;
+        ctx.fill();
+        ctx.lineWidth = reached ? 2.5 : 1.5;
+        ctx.strokeStyle = reached ? col : line;
+        ctx.stroke();
+
+        ctx.fillStyle = reached ? fg : muted;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(reached && i > 0 ? '✓' : '0' + (i + 1), xs[i], cy);
+
+        ctx.fillStyle = reached ? fg : muted;
+        ctx.font = '500 11px "JetBrains Mono", monospace';
+        ctx.fillText(name, xs[i], cy + nodeR + 16);
+      });
+
+      var bRows = Math.round(Math.min(1, p * 2.2) * 14200);
+      var sRows = Math.round(Math.max(0, Math.min(1, (p - 0.33) * 2.2)) * 13840);
+      bEl.textContent = bRows.toLocaleString('en-US') + ' rows';
+      sEl.textContent = sRows.toLocaleString('en-US') + ' rows';
+      gEl.textContent = p >= 0.98 ? (isEN() ? '4 tables ✓' : '4 tables ✓') : (p > 0.66 ? 'Sync...' : '—');
+    }
+
+    function play() {
+      cancelAnimationFrame(raf);
+      var start = performance.now(), dur = 2800;
+      function tick(now) {
+        progress = Math.min(1, (now - start) / dur);
+        draw(progress);
+        if (progress < 1) raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    onThemeOrLang(function () { draw(progress); });
+    window.addEventListener('resize', function () { draw(progress); });
+    if (reduced) { btn.hidden = true; progress = 1; draw(1); return; }
+    btn.addEventListener('click', play);
+    whenVisible(panel, play);
+  })();
+
+  /* 4. FinBank: Atomic transfer & ledger */
+  (function setupFinBank() {
+    var panel = document.querySelector('[data-viz="finbank"]');
+    if (!panel) return;
+    var accA = panel.querySelector('[data-fb-a]');
+    var accB = panel.querySelector('[data-fb-b]');
+    var balA = panel.querySelector('[data-fb-bala]');
+    var balB = panel.querySelector('[data-fb-balb]');
+    var lines = Array.prototype.slice.call(panel.querySelectorAll('[data-fb-s]'));
+    var btn = panel.querySelector('.viz-replay');
+
+    var timers = [], raf = 0;
+    function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' MAD'; }
+
+    function clearAll() {
+      timers.forEach(clearTimeout); timers = [];
+      cancelAnimationFrame(raf);
+    }
+
+    function setFinal() {
+      balA.textContent = fmt(13250);
+      balB.textContent = fmt(4450);
+      accA.classList.remove('pulse-debit');
+      accB.classList.add('pulse-credit');
+      lines.forEach(function (l) { l.classList.add('on'); });
+    }
+
+    function play() {
+      clearAll();
+      if (reduced) { setFinal(); return; }
+      balA.textContent = fmt(14500);
+      balB.textContent = fmt(3200);
+      accA.classList.remove('pulse-debit');
+      accB.classList.remove('pulse-credit');
+      lines.forEach(function (l) { l.classList.remove('on'); });
+
+      timers.push(setTimeout(function () { lines[0].classList.add('on'); }, 220));
+      timers.push(setTimeout(function () {
+        lines[1].classList.add('on');
+        accA.classList.add('pulse-debit');
+        var t0 = performance.now();
+        function animA(now) {
+          var p = Math.min(1, (now - t0) / 550);
+          balA.textContent = fmt(14500 - 1250 * p);
+          if (p < 1) raf = requestAnimationFrame(animA);
+        }
+        raf = requestAnimationFrame(animA);
+      }, 650));
+
+      timers.push(setTimeout(function () {
+        lines[2].classList.add('on');
+        accA.classList.remove('pulse-debit');
+        accB.classList.add('pulse-credit');
+        var t0 = performance.now();
+        function animB(now) {
+          var p = Math.min(1, (now - t0) / 550);
+          balB.textContent = fmt(3200 + 1250 * p);
+          if (p < 1) raf = requestAnimationFrame(animB);
+        }
+        raf = requestAnimationFrame(animB);
+      }, 1300));
+
+      timers.push(setTimeout(function () { lines[3].classList.add('on'); }, 1950));
+    }
+
+    if (reduced) { btn.hidden = true; setFinal(); return; }
+    btn.addEventListener('click', play);
+    whenVisible(panel, play);
+  })();
+
+  /* 5. easycoloc-roommate-management: Debt-simplification graph */
+  (function setupColoc() {
+    var panel = document.querySelector('[data-viz="coloc"]');
+    if (!panel) return;
+    var canvas = panel.querySelector('canvas');
+    var edgesEl = panel.querySelector('[data-cl-edges]');
+    var stateEl = panel.querySelector('[data-cl-state]');
+    var btn = panel.querySelector('.viz-replay');
+
+    var NODES = [
+      { name: 'Youssef', x: 0.22, y: 0.28 },
+      { name: 'Sara',    x: 0.78, y: 0.28 },
+      { name: 'Amine',   x: 0.22, y: 0.74 },
+      { name: 'Nadia',   x: 0.78, y: 0.74 }
+    ];
+    var RAW_EDGES = [
+      [2, 0, '120'], [0, 1, '120'], [2, 1, '60'], [3, 2, '90'], [2, 0, '90']
+    ];
+    var OPT_EDGES = [
+      [2, 1, '180 DH'],
+      [3, 0, '90 DH']
+    ];
+
+    var phase = 0, raf = 0;
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, alpha, label) {
+      var dx = x2 - x1, dy = y2 - y1;
+      var len = Math.hypot(dx, dy) || 1;
+      var ux = dx / len, uy = dy / len;
+      var sx = x1 + ux * 24, sy = y1 + uy * 24;
+      var ex = x2 - ux * 26, ey = y2 - uy * 26;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      var ah = 7;
+      ctx.beginPath();
+      ctx.moveTo(ex, ey);
+      ctx.lineTo(ex - ux * ah - uy * 4, ey - uy * ah + ux * 4);
+      ctx.lineTo(ex - ux * ah + uy * 4, ey - uy * ah - ux * 4);
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        var mx = (sx + ex) / 2, my = (sy + ey) / 2 - 8;
+        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, mx, my);
+      }
+      ctx.restore();
+    }
+
+    function draw(p) {
+      var s = sizeCanvas(canvas), ctx = s.ctx, w = s.w, h = s.h;
+      var accent = cssVar('--accent'), signal = cssVar('--signal'), ok = cssVar('--ok');
+      var fg = cssVar('--fg'), muted = cssVar('--muted'), line = cssVar('--line'), surf = cssVar('--surface');
+
+      ctx.clearRect(0, 0, w, h);
+      var rawAlpha = Math.max(0, 1 - Math.max(0, (p - 0.35) / 0.35));
+      var optAlpha = Math.max(0, Math.min(1, (p - 0.5) / 0.35));
+
+      if (rawAlpha > 0.01) {
+        RAW_EDGES.forEach(function (e, i) {
+          var a = NODES[e[0]], b = NODES[e[1]];
+          var off = i === 4 ? 8 : 0;
+          drawArrow(ctx, a.x * w + off, a.y * h + off, b.x * w + off, b.y * h + off, signal, rawAlpha * 0.75, '');
+        });
+      }
+      if (optAlpha > 0.01) {
+        OPT_EDGES.forEach(function (e) {
+          var a = NODES[e[0]], b = NODES[e[1]];
+          drawArrow(ctx, a.x * w, a.y * h, b.x * w, b.y * h, ok, optAlpha, e[2]);
+        });
+      }
+
+      NODES.forEach(function (n) {
+        var nx = n.x * w, ny = n.y * h;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 20, 0, Math.PI * 2);
+        ctx.fillStyle = surf;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = optAlpha > 0.5 ? accent : line;
+        ctx.stroke();
+
+        ctx.fillStyle = fg;
+        ctx.font = '500 10.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.name.slice(0, 3).toUpperCase(), nx, ny);
+      });
+
+      if (p < 0.45) {
+        edgesEl.textContent = '5';
+        stateEl.textContent = isEN() ? 'Raw graph' : 'Graphe brut';
+      } else if (p < 0.85) {
+        edgesEl.textContent = '5 → 2';
+        stateEl.textContent = isEN() ? 'Simplifying...' : 'Calcul...';
+      } else {
+        edgesEl.textContent = '2 (-60%)';
+        stateEl.textContent = isEN() ? 'Settled ✓' : 'Optimisé ✓';
+      }
+    }
+
+    function play() {
+      cancelAnimationFrame(raf);
+      var start = performance.now(), dur = 2600;
+      function tick(now) {
+        phase = Math.min(1, (now - start) / dur);
+        draw(phase);
+        if (phase < 1) raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    onThemeOrLang(function () { draw(phase); });
+    window.addEventListener('resize', function () { draw(phase); });
+    if (reduced) { btn.hidden = true; phase = 1; draw(1); return; }
+    btn.addEventListener('click', play);
+    whenVisible(panel, play);
+  })();
+})();
+</script>
+
+<script>
+/* five little "agents" click and type headings/titles, and drag bounding boxes around project cards as you scroll */
+(function () {
+  try {
+    var reduce = false;
+    var mobileMQ = null;
+    try {
+      reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mobileMQ = window.matchMedia('(max-width: 760px), (hover: none) and (pointer: coarse)');
+    } catch (e) {}
+    if (reduce || (mobileMQ && mobileMQ.matches)) return;
+
+    var slots = Array.prototype.slice.call(document.querySelectorAll('[data-agent]'));
+    if (!slots.length) return;
+
+    slots.forEach(function (el) {
+      el._mode = el.getAttribute('data-agent');
+      if (el._mode === 'type') {
+        el._fullText = el.textContent;
+      }
+    });
+
+    var AGENTS = [
+      { name: 'Agent 01', color: 'var(--agent-1)' },
+      { name: 'Agent 02', color: 'var(--agent-2)' },
+      { name: 'Agent 03', color: 'var(--agent-3)' },
+      { name: 'Agent 04', color: 'var(--agent-4)' },
+      { name: 'Agent 05', color: 'var(--agent-5)' }
+    ];
+    var PAD = 5, SEP = 56, UNLOCK = 0.94;
+
+    function isShown(el) { return el.offsetParent !== null; }
+    function unlocked(el) { return isShown(el) && el.getBoundingClientRect().top < window.innerHeight * UNLOCK; }
+    function visibleNow(el) { if (!isShown(el)) return false; var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; }
+
+    function backlog() {
+      var unlockedCount = 0;
+      for (var k = 0; k < slots.length; k++) { if (unlocked(slots[k])) unlockedCount++; }
+      return Math.max(0, unlockedCount - doneCount);
+    }
+    function spd() { return Math.min(6.5, 1 + backlog() * 0.55); }
+
+    var layer = document.createElement('div');
+    layer.className = 'agent-layer';
+    document.body.appendChild(layer);
+
+    var dockWrap = document.getElementById('agent-dock');
+    var dockDots = [];
+    if (dockWrap) {
+      AGENTS.forEach(function () {
+        var d = document.createElement('span');
+        d.className = 'agent-dot';
+        dockWrap.appendChild(d);
+        dockDots.push(d);
+      });
+    }
+
+    var cursors = AGENTS.map(function (a) {
+      var el = document.createElement('div');
+      el.className = 'agent-cursor';
+      el.innerHTML =
+        '<span class="ring" style="border-color:' + a.color + '"></span>' +
+        '<span class="body">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" style="color:' + a.color + '"><path d="M4 3l7 17 2.4-7.6L21 10z" fill="currentColor"/></svg>' +
+        '<span class="tag" style="background:' + a.color + '">' + a.name + '</span>' +
+        '</span>';
+      layer.appendChild(el);
+      return { el: el, x: 0, y: 0, ring: el.querySelector('.ring') };
+    });
+
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+    function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms / spd()); }); }
+
+    function setPos(i, x, y) {
+      cursors[i].x = x; cursors[i].y = y;
+      cursors[i].el.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    }
+
+    function docRect(el) {
+      var r = el.getBoundingClientRect();
+      return { left: r.left + window.scrollX, top: r.top + window.scrollY, right: r.right + window.scrollX, bottom: r.bottom + window.scrollY, width: r.width, height: r.height };
+    }
+
+    var running = [];
+    function animate(duration, update, done) {
+      var prev = null, elapsed = 0, cancelled = false;
+      var entry = { cancel: function () { cancelled = true; cancelAnimationFrame(entry.raf); remove(); } };
+      function remove() { var idx = running.indexOf(entry); if (idx >= 0) running.splice(idx, 1); }
+      function frame(t) {
+        if (cancelled) return;
+        if (prev === null) prev = t;
+        var dt = Math.min(0.05, (t - prev) / 1000);
+        prev = t;
+        elapsed += dt * spd();
+        var raw = Math.min(1, elapsed / Math.max(0.05, duration));
+        update(ease(raw));
+        if (raw < 1) { entry.raf = requestAnimationFrame(frame); }
+        else { remove(); done && done(); }
+      }
+      entry.raf = requestAnimationFrame(frame);
+      running.push(entry);
+      return entry;
+    }
+
+    function travel(i, toArg, duration, opts) {
+      opts = opts || {};
+      return new Promise(function (resolve) {
+        var from = { x: cursors[i].x, y: cursors[i].y };
+        var sign = Math.random() < 0.5 ? -1 : 1;
+        var bendAmt = rand(0.14, 0.28);
+        animate(duration, function (t) {
+          var to = typeof toArg === 'function' ? toArg() : toArg;
+          var dx = to.x - from.x, dy = to.y - from.y;
+          var len = Math.hypot(dx, dy) || 1;
+          var bend = opts.straight ? 0 : sign * bendAmt * len;
+          var cx = (from.x + to.x) / 2 + (-dy / len) * bend;
+          var cy = (from.y + to.y) / 2 + (dx / len) * bend;
+          var u = 1 - t;
+          var x = u * u * from.x + 2 * u * t * cx + t * t * to.x;
+          var y = u * u * from.y + 2 * u * t * cy + t * t * to.y;
+          if (!opts.straight) {
+            cursors.forEach(function (other, j) {
+              if (j === i) return;
+              var ox = x - other.x, oy = y - other.y;
+              var d = Math.hypot(ox, oy);
+              if (d < SEP && d > 0.01) { var push = (SEP - d) * 0.8; x += (ox / d) * push; y += (oy / d) * push; }
+            });
+          }
+          setPos(i, x, y);
+          if (opts.onProgress) opts.onProgress(t);
+        }, resolve);
+      });
+    }
+
+    function pulse(i) {
+      var ring = cursors[i].ring;
+      ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
+    }
+
+    function makeBox(i) {
+      var b = document.createElement('div');
+      b.className = 'agent-box';
+      b.style.color = AGENTS[i].color;
+      b.style.borderColor = AGENTS[i].color;
+      b.innerHTML = '<i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="hd" style="background:' + AGENTS[i].color + '">0 × 0</span>';
+      layer.appendChild(b);
+      return { el: b, hd: b.querySelector('.hd') };
+    }
+
+    var epoch = 0, claimed = {}, doneCount = 0, targets = AGENTS.map(function () { return null; });
+    var wakers = [];
+    var REST_DELAY = 650, lastScrollAt = performance.now();
+    function wake() { lastScrollAt = performance.now(); wakers.slice().forEach(function (f) { f(); }); }
+    window.addEventListener('scroll', wake, { passive: true });
+    window.__wakeAgents = wake;
+    function setResting(i, on) { cursors[i].el.classList.toggle('resting', !!on); }
+    function waitOrWake(ms) {
+      return new Promise(function (resolve) {
+        var t = setTimeout(finish, ms);
+        function finish() { var idx = wakers.indexOf(finish); if (idx >= 0) wakers.splice(idx, 1); clearTimeout(t); resolve(); }
+        wakers.push(finish);
+      });
+    }
+
+    function roamPoint(i) {
+      var w = window.innerWidth, top = window.scrollY, vh = window.innerHeight;
+      var best = { x: w / 2, y: top + vh / 2 }, bestScore = -Infinity;
+      for (var n = 0; n < 8; n++) {
+        var p = { x: rand(24, Math.max(60, w - 100)), y: rand(top + 80, top + Math.max(140, vh - 60)) };
+        var nearest = Infinity;
+        cursors.forEach(function (c, j) { if (j !== i) nearest = Math.min(nearest, dist(p, c)); });
+        if (nearest > bestScore) { bestScore = nearest; best = p; }
+      }
+      return best;
+    }
+
+    function claim(i) {
+      var me = { x: cursors[i].x, y: cursors[i].y };
+      var cands = [];
+      slots.forEach(function (el, idx) {
+        if (claimed[idx] || !visibleNow(el)) return;
+        cands.push({ el: el, idx: idx, r: docRect(el) });
+      });
+      if (!cands.length) return null;
+      var best = cands[0], bestScore = Infinity;
+      cands.slice(0, 5).forEach(function (c) {
+        var center = { x: c.r.left + c.r.width / 2, y: c.r.top + c.r.height / 2 };
+        var crowded = targets.some(function (tg, j) { return j !== i && tg && dist(tg, center) < SEP; });
+        var score = dist(me, center) + (crowded ? 1000 : 0);
+        if (score < bestScore) { bestScore = score; best = c; }
+      });
+      claimed[best.idx] = true;
+      return best;
+    }
+
+    function dockPoint(i) {
+      if (!dockDots[i]) return null;
+      var r = docRect(dockDots[i]);
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    }
+
+    function typeTask(i, task, myEpoch) {
+      var el = task.el;
+      var getStart = function () {
+        var r = docRect(el);
+        return { x: r.left + 4, y: r.top + Math.min(r.height * 0.55, 24) };
+      };
+      var here = { x: cursors[i].x, y: cursors[i].y };
+      var firstPt = getStart();
+      targets[i] = firstPt;
+
+      return travel(i, getStart, Math.min(1.4, 0.4 + dist(here, firstPt) / 950))
+        .then(function () { if (myEpoch === epoch) return sleep(rand(90, 180)); })
+        .then(function () { if (myEpoch !== epoch) return; pulse(i); return sleep(140); })
+        .then(function () {
+          if (myEpoch !== epoch) return;
+          var text = el._fullText || el.textContent;
+          el._agentTyping = true;
+          el.style.visibility = 'visible';
+          el.textContent = '';
+
+          var span = document.createElement('span');
+          var caret = document.createElement('span');
+          caret.className = 'agent-caret';
+          caret.style.color = AGENTS[i].color;
+          el.appendChild(span);
+          el.appendChild(caret);
+
+          var idx = 0;
+          return new Promise(function (resolve) {
+            function step() {
+              if (myEpoch !== epoch) {
+                el._agentTyping = false;
+                caret.remove();
+                el.textContent = el._fullText || text;
+                return resolve();
+              }
+              var currentText = el._fullText || text;
+              if (idx <= currentText.length) {
+                span.textContent = currentText.slice(0, idx);
+                var cr = caret.getBoundingClientRect();
+                var cx = cr.left + window.scrollX + 3;
+                var cy = cr.bottom + window.scrollY + 3;
+                setPos(i, cx, cy);
+                targets[i] = { x: cx, y: cy };
+                idx++;
+                setTimeout(step, rand(26, 62) / spd());
+              } else {
+                setTimeout(function () {
+                  el._agentTyping = false;
+                  caret.remove();
+                  el.textContent = el._fullText || currentText;
+                  resolve();
+                }, 160 / spd());
+              }
+            }
+            step();
+          });
+        });
+    }
+
+    function boxTask(i, task, myEpoch) {
+      var cornerTL = function () { var r = docRect(task.el); return { x: r.left - PAD, y: r.top - PAD }; };
+      var cornerBR = function () { var r = docRect(task.el); return { x: r.right + PAD, y: r.bottom + PAD }; };
+      var here = { x: cursors[i].x, y: cursors[i].y };
+      var firstTarget = cornerTL();
+      targets[i] = firstTarget;
+      var box = null;
+
+      return travel(i, cornerTL, Math.min(1.5, 0.45 + dist(here, firstTarget) / 950))
+        .then(function () { if (myEpoch === epoch) return sleep(rand(100, 200)); })
+        .then(function () { if (myEpoch === epoch) { pulse(i); return sleep(90); } })
+        .then(function () {
+          if (myEpoch !== epoch) return;
+          var tl = cornerTL();
+          setPos(i, tl.x, tl.y);
+          var br = cornerBR();
+          var diag = Math.hypot(br.x - tl.x, br.y - tl.y);
+          targets[i] = br;
+          box = makeBox(i);
+          box.el.style.left = tl.x + 'px';
+          box.el.style.top = tl.y + 'px';
+          return travel(i, cornerBR, Math.min(1.3, 0.4 + diag / 1050), {
+            straight: true,
+            onProgress: function (t) {
+              task.el.style.clipPath = 'inset(0% ' + ((1 - t) * 100) + '% ' + ((1 - t) * 100) + '% 0% round 6px)';
+              var w = (br.x - tl.x) * t, h = (br.y - tl.y) * t;
+              box.el.style.width = w + 'px';
+              box.el.style.height = h + 'px';
+              box.hd.textContent = Math.round(w) + ' × ' + Math.round(h);
+            }
+          });
+        })
+        .then(function () {
+          if (box) { box.el.remove(); box = null; }
+          if (myEpoch === epoch) task.el.style.clipPath = '';
+        });
+    }
+
+    function runAgent(i, myEpoch) {
+      function loop() {
+        if (myEpoch !== epoch) return;
+        if (doneCount >= slots.length) return dock(i, myEpoch);
+        var task = claim(i);
+        if (!task) {
+          targets[i] = null;
+          if (performance.now() - lastScrollAt > REST_DELAY) {
+            setResting(i, true);
+            return waitOrWake(4000).then(function () {
+              setResting(i, false);
+              if (myEpoch === epoch) return loop();
+            });
+          }
+          return (Math.random() < 0.5 ? travel(i, roamPoint(i), rand(0.8, 1.3)) : waitOrWake(rand(700, 1300)))
+            .then(function () { if (myEpoch === epoch) return loop(); });
+        }
+        setResting(i, false);
+        var action = (task.el._mode === 'type')
+          ? typeTask(i, task, myEpoch)
+          : boxTask(i, task, myEpoch);
+
+        return action
+          .then(function () {
+            if (myEpoch !== epoch) return;
+            targets[i] = null;
+            doneCount++;
+            return sleep(rand(120, 280));
+          })
+          .then(function () { if (myEpoch === epoch) return loop(); });
+      }
+      return sleep(i * 220).then(function () { if (myEpoch === epoch) return loop(); });
+    }
+
+    function dock(i, myEpoch) {
+      return sleep(300 + i * 160).then(function () {
+        if (myEpoch !== epoch) return;
+        var get = function () { return dockPoint(i) || { x: cursors[i].x, y: cursors[i].y }; };
+        var cur = { x: cursors[i].x, y: cursors[i].y };
+        var d = dist(cur, get());
+        return travel(i, get, Math.min(2, 0.6 + d / 900));
+      }).then(function () {
+        if (myEpoch !== epoch) return;
+        pulse(i);
+        cursors[i].el.style.opacity = '0';
+        if (dockDots[i]) {
+          dockDots[i].style.background = AGENTS[i].color;
+          dockDots[i].style.color = AGENTS[i].color;
+          dockDots[i].classList.add('on');
+        }
+      });
+    }
+
+    function startBuild() {
+      layer.querySelectorAll('.agent-box').forEach(function (b) { b.remove(); });
+      slots.forEach(function (el) {
+        el._agentTyping = false;
+        if (el._mode === 'type') {
+          el.textContent = el._fullText || el.textContent;
+          el.style.visibility = 'hidden';
+        } else {
+          el.style.clipPath = 'inset(0% 100% 100% 0% round 6px)';
+        }
+      });
+      var starts = [
+        { x: 0.1, y: 0.25 }, { x: 0.85, y: 0.18 }, { x: 0.14, y: 0.6 }, { x: 0.82, y: 0.55 }, { x: 0.5, y: 0.08 }
+      ];
+      cursors.forEach(function (c, i) {
+        setPos(i, starts[i].x * window.innerWidth, window.scrollY + starts[i].y * window.innerHeight);
+        c.el.style.opacity = '1';
+        c.el.classList.remove('resting');
+      });
+      claimed = {}; doneCount = 0; targets = AGENTS.map(function () { return null; });
+      lastScrollAt = performance.now();
+      dockDots.forEach(function (d) { d.style.background = ''; d.style.color = ''; d.classList.remove('on'); });
+      AGENTS.forEach(function (a, i) { runAgent(i, epoch); });
+    }
+
+    function teardown() {
+      epoch++;
+      running.slice().forEach(function (e) { e.cancel(); });
+      running = [];
+      layer.remove();
+      if (dockWrap) dockWrap.innerHTML = '';
+      slots.forEach(function (el) {
+        el._agentTyping = false;
+        if (el._mode === 'type' && el._fullText) el.textContent = el._fullText;
+        el.style.clipPath = '';
+        el.style.visibility = '';
+      });
+    }
+    if (mobileMQ) {
+      try { mobileMQ.addEventListener('change', function (e) { if (e.matches) teardown(); }); } catch (e) {}
+    }
+
+    startBuild();
+  } catch (err) {
+    document.querySelectorAll('[data-agent]').forEach(function (el) {
+      el.style.clipPath = '';
+      el.style.visibility = '';
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var canvas = document.getElementById('binary-rain');
+  var ctx = canvas.getContext('2d');
+  var streams = [];
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  var last = 0;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize() {
+    var width = window.innerWidth;
+    var height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    streams = Array.from({ length: Math.ceil(width / 34) }, function (_, i) {
+      var size = 10 + Math.random() * 14;
+      return {
+        x: i * 34 + Math.random() * 14,
+        y: Math.random() * height,
+        speed: 14 + Math.random() * 24,
+        size: size,
+        len: 4 + Math.floor(Math.random() * 6),
+        bits: Array.from({ length: 12 }, function () { return Math.random() > 0.5 ? '1' : '0'; })
+      };
+    });
+  }
+
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    last = now;
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.hasAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    for (var i = 0; i < streams.length; i++) {
+      var s = streams[i];
+      if (!reduced) s.y += s.speed * dt;
+      if (s.y - s.len * (s.size + 4) > window.innerHeight) s.y = -s.size;
+      ctx.font = '500 ' + s.size + 'px "JetBrains Mono", monospace';
+      for (var j = 0; j < s.len; j++) {
+        var y = s.y - j * (s.size + 4);
+        if (y < -s.size || y > window.innerHeight + s.size) continue;
+        var alpha = (1 - j / s.len) * (dark ? 0.55 : 0.45);
+        ctx.fillStyle = dark ? 'rgba(140,153,255,' + alpha + ')' : 'rgba(59,91,255,' + alpha + ')';
+        ctx.fillText(s.bits[j % s.bits.length], s.x, y);
+      }
+      if (!reduced && Math.random() < 0.02) {
+        s.bits[Math.floor(Math.random() * s.bits.length)] = Math.random() > 0.5 ? '1' : '0';
+      }
+    }
+    if (!reduced) requestAnimationFrame(frame);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
