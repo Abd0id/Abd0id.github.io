@@ -205,7 +205,44 @@
 
   /* python demos: code on the left, result on the right */
   .demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 22px 0 8px; align-items: stretch; }
-  .panel { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+  .panel { position: relative; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+  .panel.tampered { z-index: 40; border-color: var(--signal) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--signal) 26%, transparent), 0 12px 26px -12px rgba(0,0,0,0.28); }
+  .panel.locked .panel-resize { cursor: not-allowed; color: #E53935; opacity: 0.85; }
+  .panel.lock-shake {
+    border-color: #E53935 !important;
+    box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.42), 0 0 20px -4px rgba(229, 57, 53, 0.45) !important;
+    animation: panel-shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  @keyframes panel-shake {
+    12%, 88% { transform: translateX(-4px); }
+    25%, 75% { transform: translateX(5px); }
+    38%, 62% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+  }
+  .panel-lock-tag {
+    position: absolute; right: 20px; bottom: 4px; z-index: 15; pointer-events: none;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+    color: #E53935; opacity: 0; transition: opacity 0.25s ease;
+  }
+  .panel.locked:hover .panel-lock-tag, .panel.lock-shake .panel-lock-tag { opacity: 1; }
+  .panel.tampered .nn-box, .panel.tampered .brain-box { height: auto; min-height: 150px; flex: 1; }
+  .panel.tampered canvas.plot { flex: 1; height: auto; min-height: 120px; }
+  .panel-resize {
+    position: absolute; right: 0; bottom: 0; width: 18px; height: 18px;
+    cursor: nwse-resize; z-index: 15; touch-action: none;
+    opacity: 0.45; transition: opacity 0.2s ease, color 0.2s ease; color: var(--muted);
+  }
+  .panel:hover .panel-resize, .panel.tampered .panel-resize { opacity: 1; color: var(--accent); }
+  .panel.tampered .panel-resize { color: var(--signal); }
+  .panel-resize::before, .panel-resize::after {
+    content: ""; position: absolute; right: 3px; bottom: 3px;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    pointer-events: none;
+  }
+  .panel-resize::before { width: 9px; height: 9px; }
+  .panel-resize::after { width: 4px; height: 4px; }
+  @media (prefers-reduced-motion: reduce) { .panel-resize { display: none !important; } }
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) { .panel-resize { display: none !important; } }
   .panel-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 4px 12px 4px 14px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
   .code, .term { flex: 1; padding-block: 12px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; overflow-x: auto; }
   .ln, .lg, .cmd { display: block; white-space: pre; padding: 0 14px; }
@@ -380,6 +417,7 @@
         <div class="actions" data-agent="box">
           <a class="btn primary" href="#projets" data-i18n>Voir les projets</a>
           <a class="btn ghost" href="#contact" data-i18n>Me contacter</a>
+          <a class="btn ghost" href="CV_Abdellah_Idfath_FR.pdf" download="CV_Abdellah_Idfath_FR.pdf" data-cv-link data-i18n>Télécharger le CV ↓</a>
         </div>
       </div>
       <figure class="portrait" data-agent="box">
@@ -641,7 +679,7 @@
 
 <script>
 (function () {
-  var EN = {"À propos": "About", "Projets": "Projects", "Compétences": "Skills", "Parcours": "Background", "Thème": "Theme", "Sections": "Sections", "Maroc · ouvert à un stage pré-embauche ou à un premier poste": "Morocco · open to an pre-employment internship or a first role", "Développeur Full-Stack | IA": "Full-Stack Developer | AI", "Voir les projets": "View projects", "Me contacter": "Get in touch", "formation IA · YouCode": "AI training · YouCode", "Basé à": "Based in", "Maroc": "Morocco", "Formation": "Education", "YouCode, depuis 2025": "YouCode, since 2025", "Dernier stage": "Latest internship", "Stack principale": "Main stack", "Développeur IA, avec une base web et backend": "AI developer with a web and backend foundation", "Développeur en spécialité Développement IA à YouCode, avec une base en développement web et backend. Je développe mes compétences en Python, en analyse de données et en Machine Learning, avec un intérêt particulier pour la préparation des données, l’entraînement et l’évaluation des modèles, ainsi que pour l’intégration de modèles d’IA dans des applications.": "Developer specializing in AI development at YouCode, with a foundation in web and backend development. I am building my skills in Python, data analysis and Machine Learning, with a particular interest in data preparation, model training and evaluation, and integrating AI models into applications.", "Je travaille en autonomie comme en équipe, avec Git, Jira et la méthodologie SCRUM.": "I work independently or in a team, with Git, Jira and the SCRUM methodology.", "Trois projets, de la donnée brute à l’application": "Three projects, from raw data to application", "Data pipeline": "Data pipeline", "Pipeline de traitement de données orchestré avec Apache Airflow. Les données sont nettoyées et transformées avec Pandas, puis chargées dans PostgreSQL, d’abord dans un schéma de staging, ensuite dans le schéma core.": "Data processing pipeline orchestrated with Apache Airflow. Data is cleaned and transformed with Pandas, then loaded into PostgreSQL, first into a staging schema, then into the core schema.", "Chaîne de traitement de DataStore360": "DataStore360 processing chain", "Nettoyage": "Cleaning", "Valeurs corrigées, doublons retirés": "Values fixed, duplicates removed", "Transformation": "Transformation", "Données mises en forme": "Data reshaped", "Chargement brut contrôlé": "Controlled raw load", "Schéma final prêt à interroger": "Final schema ready to query", "Stack : Python, Pandas, Apache Airflow, PostgreSQL": "Stack: Python, Pandas, Apache Airflow, PostgreSQL", "Machine Learning · régression": "Machine Learning · regression", "Modèle de régression qui prédit les résultats d’examens à partir des habitudes et des performances des étudiants.": "Regression model that predicts exam results from students’ habits and performance.", "Étapes d’EduPredict": "EduPredict steps", "Préparation": "Preparation", "Nettoyage des données": "Data cleaning", "Variables": "Features", "Sélection des variables utiles": "Selecting useful features", "Entraînement": "Training", "Modèle de régression": "Regression model", "Évaluation": "Evaluation", "Mesure des erreurs du modèle": "Measuring model error", "Stack : Python, Pandas, NumPy, Scikit-learn": "Stack: Python, Pandas, NumPy, Scikit-learn", "Ce que j’utilise au quotidien": "What I use day to day", "IA &amp; Machine Learning": "AI &amp; Machine Learning", "Régression": "Regression", "Préparation des données": "Data preparation", "Évaluation des modèles": "Model evaluation", "Analyse exploratoire": "Exploratory analysis", "Développement": "Development", "Outils &amp; infrastructure": "Tools &amp; infrastructure", "Automatisation": "Automation", "Bases relationnelles": "Relational databases", "Expérience et formation": "Experience and education", "Stagiaire Développeur Full Stack / IA": "Full Stack / AI Developer Intern", "2025 – en cours": "2025 – ongoing", "Formation Développement Full Stack | IA": "Full Stack Development | AI training", "Niveau Baccalauréat, Sciences Physiques": "Baccalaureate level, Physical Sciences", "Langues": "Languages", "Arabe, langue maternelle": "Arabic, native", "Anglais avancé (B2)": "Advanced English (B2)", "Français professionnel": "Professional French", "Parlons de votre prochain projet": "Let’s talk about your next project", "Je cherche un stage ou un premier poste en développement full-stack ou en IA. Écrivez-moi ou appelez-moi.": "I am looking for an internship or first role in full-stack or AI development. Write to me or call me.", "Téléphone": "Phone", "Abdellah Idfath · Développeur Full-Stack | IA": "Abdellah Idfath · Full-Stack Developer | AI", "Rejouer": "Replay", "Époque": "Epoch", "Droite ajustée": "Fitted line", "Simulation illustrative du pipeline : aucune donnée réelle n’est traitée.": "Illustrative simulation of the pipeline: no real data is processed.", "Données simulées : heures d’étude (x) et note sur 20 (y). Animation pédagogique de la descente de gradient, pas les résultats réels d’EduPredict.": "Simulated data: study hours (x) and score out of 20 (y). Teaching animation of gradient descent, not EduPredict’s real results.", "Nuage de points et droite de régression ajustée par descente de gradient": "Scatter plot and regression line fitted by gradient descent", "Je construis des pipelines de données et des applications qui intègrent des modèles d’IA. Mon dernier projet, NeuroVision AI, classe des IRM cérébrales par apprentissage profond et explique ses prédictions avec Grad-CAM.": "I build data pipelines and applications that integrate AI models. My latest project, NeuroVision AI, classifies brain MRI scans with deep learning and explains its predictions with Grad-CAM.", "Stage de développement full-stack et IA au sein d’une équipe de 4 stagiaires organisée en SCRUM.": "Full-stack and AI development internship within a SCRUM team of 4 interns.", "Deep learning · vision par ordinateur · Streamlit": "Deep learning · computer vision · Streamlit", "Plateforme qui classe des IRM cérébrales en quatre catégories (gliome, méningiome, tumeur hypophysaire, absence de tumeur) avec un réseau de neurones convolutif, et explique chaque prédiction avec des cartes de chaleur Grad-CAM. Outil de recherche et d’éducation, pas de diagnostic clinique.": "Platform that classifies brain MRI scans into four categories (glioma, meningioma, pituitary tumor, no tumor) with a convolutional neural network, and explains each prediction with Grad-CAM heatmaps. Research and education tool, not for clinical diagnosis.", "Chaîne de traitement de NeuroVision AI": "NeuroVision AI processing chain", "Modèle": "Model", "Chargement du modèle sérialisé": "Loading the serialized model", "Import d’une IRM PNG ou JPG": "Importing a PNG or JPG MRI scan", "Classification": "Classification", "Probabilités pour les 4 classes": "Probabilities for the 4 classes", "Carte de chaleur de l’attention du réseau": "Heatmap of where the network looks", "Rapport": "Report", "Export en Markdown ou JSON": "Export to Markdown or JSON", "Stack : Python, TensorFlow, Keras, Streamlit": "Stack: Python, TensorFlow, Keras, Streamlit", "Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent": "Neural network animation: the signal crosses the layers and only a few neurons activate", "Schéma illustratif : les poids, les activations et les sorties sont fictifs et ne représentent pas le modèle entraîné de NeuroVision AI. Bleu : poids positifs, orange : poids négatifs.": "Illustrative diagram: the weights, activations and outputs are made up and do not represent NeuroVision AI’s trained model. Blue: positive weights, orange: negative weights.", "Gliome détecté": "Glioma detected", "ROI · Gliome (97%)": "ROI · Glioma (97%)", "Cerveau 3D en rotation composé de particules avec détection visuelle d’un gliome en rouge": "Rotating 3D particle brain with visual glioma detection highlighted in red", "Voir tous les projets →": "View all projects →"};
+  var EN = {"À propos": "About", "Projets": "Projects", "Compétences": "Skills", "Parcours": "Background", "Thème": "Theme", "Sections": "Sections", "Maroc · ouvert à un stage pré-embauche ou à un premier poste": "Morocco · open to an pre-employment internship or a first role", "Développeur Full-Stack | IA": "Full-Stack Developer | AI", "Voir les projets": "View projects", "Me contacter": "Get in touch", "formation IA · YouCode": "AI training · YouCode", "Basé à": "Based in", "Maroc": "Morocco", "Formation": "Education", "YouCode, depuis 2025": "YouCode, since 2025", "Dernier stage": "Latest internship", "Stack principale": "Main stack", "Développeur IA, avec une base web et backend": "AI developer with a web and backend foundation", "Développeur en spécialité Développement IA à YouCode, avec une base en développement web et backend. Je développe mes compétences en Python, en analyse de données et en Machine Learning, avec un intérêt particulier pour la préparation des données, l’entraînement et l’évaluation des modèles, ainsi que pour l’intégration de modèles d’IA dans des applications.": "Developer specializing in AI development at YouCode, with a foundation in web and backend development. I am building my skills in Python, data analysis and Machine Learning, with a particular interest in data preparation, model training and evaluation, and integrating AI models into applications.", "Je travaille en autonomie comme en équipe, avec Git, Jira et la méthodologie SCRUM.": "I work independently or in a team, with Git, Jira and the SCRUM methodology.", "Trois projets, de la donnée brute à l’application": "Three projects, from raw data to application", "Data pipeline": "Data pipeline", "Pipeline de traitement de données orchestré avec Apache Airflow. Les données sont nettoyées et transformées avec Pandas, puis chargées dans PostgreSQL, d’abord dans un schéma de staging, ensuite dans le schéma core.": "Data processing pipeline orchestrated with Apache Airflow. Data is cleaned and transformed with Pandas, then loaded into PostgreSQL, first into a staging schema, then into the core schema.", "Chaîne de traitement de DataStore360": "DataStore360 processing chain", "Nettoyage": "Cleaning", "Valeurs corrigées, doublons retirés": "Values fixed, duplicates removed", "Transformation": "Transformation", "Données mises en forme": "Data reshaped", "Chargement brut contrôlé": "Controlled raw load", "Schéma final prêt à interroger": "Final schema ready to query", "Stack : Python, Pandas, Apache Airflow, PostgreSQL": "Stack: Python, Pandas, Apache Airflow, PostgreSQL", "Machine Learning · régression": "Machine Learning · regression", "Modèle de régression qui prédit les résultats d’examens à partir des habitudes et des performances des étudiants.": "Regression model that predicts exam results from students’ habits and performance.", "Étapes d’EduPredict": "EduPredict steps", "Préparation": "Preparation", "Nettoyage des données": "Data cleaning", "Variables": "Features", "Sélection des variables utiles": "Selecting useful features", "Entraînement": "Training", "Modèle de régression": "Regression model", "Évaluation": "Evaluation", "Mesure des erreurs du modèle": "Measuring model error", "Stack : Python, Pandas, NumPy, Scikit-learn": "Stack: Python, Pandas, NumPy, Scikit-learn", "Ce que j’utilise au quotidien": "What I use day to day", "IA &amp; Machine Learning": "AI &amp; Machine Learning", "Régression": "Regression", "Préparation des données": "Data preparation", "Évaluation des modèles": "Model evaluation", "Analyse exploratoire": "Exploratory analysis", "Développement": "Development", "Outils &amp; infrastructure": "Tools &amp; infrastructure", "Automatisation": "Automation", "Bases relationnelles": "Relational databases", "Expérience et formation": "Experience and education", "Stagiaire Développeur Full Stack / IA": "Full Stack / AI Developer Intern", "2025 – en cours": "2025 – ongoing", "Formation Développement Full Stack | IA": "Full Stack Development | AI training", "Niveau Baccalauréat, Sciences Physiques": "Baccalaureate level, Physical Sciences", "Langues": "Languages", "Arabe, langue maternelle": "Arabic, native", "Anglais avancé (B2)": "Advanced English (B2)", "Français professionnel": "Professional French", "Parlons de votre prochain projet": "Let’s talk about your next project", "Je cherche un stage ou un premier poste en développement full-stack ou en IA. Écrivez-moi ou appelez-moi.": "I am looking for an internship or first role in full-stack or AI development. Write to me or call me.", "Téléphone": "Phone", "Abdellah Idfath · Développeur Full-Stack | IA": "Abdellah Idfath · Full-Stack Developer | AI", "Rejouer": "Replay", "Époque": "Epoch", "Droite ajustée": "Fitted line", "Simulation illustrative du pipeline : aucune donnée réelle n’est traitée.": "Illustrative simulation of the pipeline: no real data is processed.", "Données simulées : heures d’étude (x) et note sur 20 (y). Animation pédagogique de la descente de gradient, pas les résultats réels d’EduPredict.": "Simulated data: study hours (x) and score out of 20 (y). Teaching animation of gradient descent, not EduPredict’s real results.", "Nuage de points et droite de régression ajustée par descente de gradient": "Scatter plot and regression line fitted by gradient descent", "Je construis des pipelines de données et des applications qui intègrent des modèles d’IA. Mon dernier projet, NeuroVision AI, classe des IRM cérébrales par apprentissage profond et explique ses prédictions avec Grad-CAM.": "I build data pipelines and applications that integrate AI models. My latest project, NeuroVision AI, classifies brain MRI scans with deep learning and explains its predictions with Grad-CAM.", "Stage de développement full-stack et IA au sein d’une équipe de 4 stagiaires organisée en SCRUM.": "Full-stack and AI development internship within a SCRUM team of 4 interns.", "Deep learning · vision par ordinateur · Streamlit": "Deep learning · computer vision · Streamlit", "Plateforme qui classe des IRM cérébrales en quatre catégories (gliome, méningiome, tumeur hypophysaire, absence de tumeur) avec un réseau de neurones convolutif, et explique chaque prédiction avec des cartes de chaleur Grad-CAM. Outil de recherche et d’éducation, pas de diagnostic clinique.": "Platform that classifies brain MRI scans into four categories (glioma, meningioma, pituitary tumor, no tumor) with a convolutional neural network, and explains each prediction with Grad-CAM heatmaps. Research and education tool, not for clinical diagnosis.", "Chaîne de traitement de NeuroVision AI": "NeuroVision AI processing chain", "Modèle": "Model", "Chargement du modèle sérialisé": "Loading the serialized model", "Import d’une IRM PNG ou JPG": "Importing a PNG or JPG MRI scan", "Classification": "Classification", "Probabilités pour les 4 classes": "Probabilities for the 4 classes", "Carte de chaleur de l’attention du réseau": "Heatmap of where the network looks", "Rapport": "Report", "Export en Markdown ou JSON": "Export to Markdown or JSON", "Stack : Python, TensorFlow, Keras, Streamlit": "Stack: Python, TensorFlow, Keras, Streamlit", "Animation d’un réseau de neurones : le signal traverse les couches et seuls quelques neurones s’activent": "Neural network animation: the signal crosses the layers and only a few neurons activate", "Schéma illustratif : les poids, les activations et les sorties sont fictifs et ne représentent pas le modèle entraîné de NeuroVision AI. Bleu : poids positifs, orange : poids négatifs.": "Illustrative diagram: the weights, activations and outputs are made up and do not represent NeuroVision AI’s trained model. Blue: positive weights, orange: negative weights.", "Gliome détecté": "Glioma detected", "ROI · Gliome (97%)": "ROI · Glioma (97%)", "Cerveau 3D en rotation composé de particules avec détection visuelle d’un gliome en rouge": "Rotating 3D particle brain with visual glioma detection highlighted in red", "Voir tous les projets →": "View all projects →", "Télécharger le CV ↓": "Download CV ↓"};
   var root = document.documentElement;
   var themeBtn = document.getElementById('theme-btn');
   var langBtn = document.getElementById('lang-btn');
@@ -699,6 +737,11 @@
     langBtn.textContent = UI[l].langBtn;
     langBtn.setAttribute('aria-label', UI[l].langAria);
     document.querySelectorAll('.copy').forEach(function (b) { b.textContent = UI[l].copy; });
+    var cvFile = l === 'en' ? 'CV_Abdellah_Idfath_EN.pdf' : 'CV_Abdellah_Idfath_FR.pdf';
+    document.querySelectorAll('[data-cv-link]').forEach(function (a) {
+      a.setAttribute('href', cvFile);
+      a.setAttribute('download', cvFile);
+    });
     if (window.__updateAgentPillLang) window.__updateAgentPillLang(l);
   }
 
@@ -1497,7 +1540,7 @@
         '<span class="tag" style="background:' + a.color + '">' + a.name + '</span>' +
         '</span>';
       layer.appendChild(el);
-      return { el: el, x: 0, y: 0, ring: el.querySelector('.ring') };
+      return { el: el, x: 0, y: 0, ring: el.querySelector('.ring'), tag: el.querySelector('.tag') };
     });
 
     function rand(a, b) { return a + Math.random() * (b - a); }
@@ -1580,6 +1623,9 @@
     }
 
     var epoch = 0, claimed = {}, doneCount = 0, targets = AGENTS.map(function () { return null; });
+    var docked = AGENTS.map(function () { return false; });
+    var building = AGENTS.map(function () { return false; });
+    var repairing = AGENTS.map(function () { return false; });
     var wakers = [];
     var REST_DELAY = 650, lastScrollAt = performance.now();
     function wake() { lastScrollAt = performance.now(); wakers.slice().forEach(function (f) { f(); }); }
@@ -1758,6 +1804,7 @@
     function runAgent(i, myEpoch) {
       function loop() {
         if (myEpoch !== epoch) return;
+        if (repairing[i]) return waitOrWake(350).then(function () { if (myEpoch === epoch) return loop(); });
         if (doneCount >= slots.length) return dock(i, myEpoch);
         var task = claim(i);
         if (!task) {
@@ -1773,12 +1820,14 @@
             .then(function () { if (myEpoch === epoch) return loop(); });
         }
         setResting(i, false);
+        building[i] = true;
         var action = (task.el._mode === 'type')
           ? typeTask(i, task, myEpoch)
           : boxTask(i, task, myEpoch);
 
         return action
           .then(function () {
+            building[i] = false;
             if (myEpoch !== epoch) return;
             targets[i] = null;
             doneCount++;
@@ -1793,13 +1842,14 @@
 
     function dock(i, myEpoch) {
       return sleep(300 + i * 160).then(function () {
-        if (myEpoch !== epoch) return;
+        if (myEpoch !== epoch || repairing[i]) return;
         var get = function () { return dockPoint(i) || { x: cursors[i].x, y: cursors[i].y }; };
         var cur = { x: cursors[i].x, y: cursors[i].y };
         var d = dist(cur, get());
         return travel(i, get, Math.min(2, 0.6 + d / 900));
       }).then(function () {
-        if (myEpoch !== epoch) return;
+        if (myEpoch !== epoch || repairing[i]) return;
+        docked[i] = true;
         pulse(i);
         cursors[i].el.style.opacity = '0';
         if (dockDots[i]) {
@@ -1830,6 +1880,9 @@
         c.el.classList.remove('resting');
       });
       claimed = {}; doneCount = 0; targets = AGENTS.map(function () { return null; });
+      docked = AGENTS.map(function () { return false; });
+      building = AGENTS.map(function () { return false; });
+      repairing = AGENTS.map(function () { return false; });
       lastScrollAt = performance.now();
       setPill(0);
       pillMsg.textContent = getUI().pillScroll;
@@ -1853,6 +1906,16 @@
       layer.remove();
       pill.remove();
       if (dockWrap) dockWrap.innerHTML = '';
+      document.querySelectorAll('.panel-resize, .panel-lock-tag').forEach(function (h) { h.remove(); });
+      document.querySelectorAll('.panel.tampered, .panel.locked').forEach(function (p) {
+        p.classList.remove('tampered', 'locked', 'lock-shake');
+        p._locked = false;
+        p._tamperCount = 0;
+        p.style.width = '';
+        p.style.height = '';
+        delete p._origW;
+        delete p._origH;
+      });
       slots.forEach(function (el) {
         el._agentTyping = false;
         if (el._mode === 'type' && el._fullText) el.textContent = el._fullText;
@@ -1864,6 +1927,328 @@
       try { mobileMQ.addEventListener('change', function (e) { if (e.matches) teardown(); }); } catch (e) {}
     }
 
+    /* Interactive window tampering: users can resize any .panel and an alerted agent flies in to fix it back */
+    var repairRR = 0;
+    function pickRepairAgent() {
+      var i, idx;
+      for (i = 0; i < AGENTS.length; i++) {
+        idx = (repairRR + i) % AGENTS.length;
+        if (docked[idx] && !repairing[idx]) { repairRR = (idx + 1) % AGENTS.length; return idx; }
+      }
+      for (i = 0; i < AGENTS.length; i++) {
+        idx = (repairRR + i) % AGENTS.length;
+        if (!repairing[idx] && !building[idx]) { repairRR = (idx + 1) % AGENTS.length; return idx; }
+      }
+      for (i = 0; i < AGENTS.length; i++) {
+        idx = (repairRR + i) % AGENTS.length;
+        if (!repairing[idx]) { repairRR = (idx + 1) % AGENTS.length; return idx; }
+      }
+      return -1;
+    }
+
+    function dispatchRepair(panel) {
+      var myToken = ++panel._repairToken;
+      var i = pickRepairAgent();
+      if (i < 0) {
+        panel._repairTimer = setTimeout(function () {
+          if (panel._repairToken === myToken && panel.classList.contains('tampered')) dispatchRepair(panel);
+        }, 400);
+        return;
+      }
+
+      repairing[i] = true;
+      var wasDocked = docked[i];
+      if (wasDocked) {
+        docked[i] = false;
+        var dp = dockPoint(i);
+        if (dp) setPos(i, dp.x, dp.y);
+        if (dockDots[i]) {
+          dockDots[i].style.background = '';
+          dockDots[i].style.color = '';
+          dockDots[i].classList.remove('on');
+        }
+      }
+      cursors[i].el.style.opacity = '1';
+      setResting(i, false);
+
+      var en = document.documentElement.lang === 'en';
+      cursors[i].tag.textContent = AGENTS[i].name + (en ? ' · ! FIXING' : ' · ! RÉPARATION');
+      cursors[i].tag.style.background = 'var(--signal)';
+      pulse(i);
+
+      var repairBox = null;
+      var activeAnim = null;
+      panel._cancelRepair = function () {
+        if (activeAnim) activeAnim.cancel();
+        if (repairBox) { repairBox.el.remove(); repairBox = null; }
+        cursors[i].tag.textContent = AGENTS[i].name;
+        cursors[i].tag.style.background = AGENTS[i].color;
+        repairing[i] = false;
+        if (doneCount >= slots.length) dock(i, epoch);
+      };
+
+      var getBR = function () { var r = docRect(panel); return { x: r.right, y: r.bottom }; };
+      var d = dist({ x: cursors[i].x, y: cursors[i].y }, getBR());
+      var flyDur = Math.min(0.95, 0.35 + d / 1300);
+
+      new Promise(function (resolve) {
+        var from = { x: cursors[i].x, y: cursors[i].y };
+        var sign = Math.random() < 0.5 ? -1 : 1;
+        activeAnim = animate(flyDur, function (t) {
+          if (panel._repairToken !== myToken) return;
+          var to = getBR();
+          var dx = to.x - from.x, dy = to.y - from.y;
+          var len = Math.hypot(dx, dy) || 1;
+          var bend = sign * 0.18 * len;
+          var cx = (from.x + to.x) / 2 + (-dy / len) * bend;
+          var cy = (from.y + to.y) / 2 + (dx / len) * bend;
+          var u = 1 - t;
+          setPos(i, u * u * from.x + 2 * u * t * cx + t * t * to.x, u * u * from.y + 2 * u * t * cy + t * t * to.y);
+        }, resolve);
+      }).then(function () {
+        if (panel._repairToken !== myToken) return;
+        pulse(i);
+        return new Promise(function (r) { setTimeout(r, 140); });
+      }).then(function () {
+        if (panel._repairToken !== myToken) return;
+        var r = docRect(panel);
+        var startW = r.width, startH = r.height;
+        var targetW = panel._origW || startW, targetH = panel._origH || startH;
+        repairBox = makeBox(i);
+        repairBox.el.style.color = 'var(--signal)';
+        repairBox.el.style.borderColor = 'var(--signal)';
+        repairBox.hd.style.background = 'var(--signal)';
+
+        return new Promise(function (resolve) {
+          activeAnim = animate(0.65, function (t) {
+            if (panel._repairToken !== myToken) return;
+            var cw = startW + (targetW - startW) * t;
+            var ch = startH + (targetH - startH) * t;
+            panel.style.width = cw + 'px';
+            panel.style.height = ch + 'px';
+            var nr = docRect(panel);
+            repairBox.el.style.left = (nr.left - 3) + 'px';
+            repairBox.el.style.top = (nr.top - 3) + 'px';
+            repairBox.el.style.width = (nr.width + 6) + 'px';
+            repairBox.el.style.height = (nr.height + 6) + 'px';
+            repairBox.hd.textContent = Math.round(cw) + ' × ' + Math.round(ch);
+            setPos(i, nr.right, nr.bottom);
+          }, resolve);
+        });
+      }).then(function () {
+        if (panel._repairToken !== myToken) return;
+        if (repairBox) { repairBox.el.remove(); repairBox = null; }
+        panel.style.width = '';
+        panel.style.height = '';
+        panel.classList.remove('tampered');
+        delete panel._origW;
+        delete panel._origH;
+        panel._cancelRepair = null;
+
+        cursors[i].tag.textContent = document.documentElement.lang === 'en' ? '✓ FIXED' : '✓ CORRIGÉ';
+        cursors[i].tag.style.background = 'var(--ok)';
+        pulse(i);
+
+        setTimeout(function () {
+          cursors[i].tag.textContent = AGENTS[i].name;
+          cursors[i].tag.style.background = AGENTS[i].color;
+          repairing[i] = false;
+          if (doneCount >= slots.length) dock(i, epoch);
+        }, 420);
+      });
+    }
+
+    function triggerLockShake(panel) {
+      panel.classList.remove('lock-shake');
+      void panel.offsetWidth;
+      panel.classList.add('lock-shake');
+      clearTimeout(panel._shakeTimer);
+      panel._shakeTimer = setTimeout(function () { panel.classList.remove('lock-shake'); }, 460);
+    }
+
+    function dispatchRedLock(panel) {
+      var myToken = ++panel._repairToken;
+      var redCol = '#E53935';
+      var en = document.documentElement.lang === 'en';
+      var el = document.createElement('div');
+      el.className = 'agent-cursor';
+      el.innerHTML =
+        '<span class="ring" style="border-color:' + redCol + '"></span>' +
+        '<span class="body">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" style="color:' + redCol + '"><path d="M4 3l7 17 2.4-7.6L21 10z" fill="currentColor"/></svg>' +
+        '<span class="tag" style="background:' + redCol + ';color:#FFFFFF">' + (en ? 'SECURITY · LOCKING' : 'SÉCURITÉ · VERROUILLAGE') + '</span>' +
+        '</span>';
+      layer.appendChild(el);
+      var ring = el.querySelector('.ring');
+      var tag = el.querySelector('.tag');
+      function redPulse() { ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go'); }
+      function setRedPos(x, y) { el.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+
+      var startX = window.innerWidth - 36;
+      var startY = window.scrollY + 56;
+      setRedPos(startX, startY);
+      redPulse();
+
+      var repairBox = null;
+      var activeAnim = null;
+      panel._cancelRepair = function () {
+        if (activeAnim) activeAnim.cancel();
+        if (repairBox) { repairBox.el.remove(); repairBox = null; }
+        el.remove();
+      };
+
+      var getBR = function () { var r = docRect(panel); return { x: r.right, y: r.bottom }; };
+      var flyDur = Math.min(0.8, 0.35 + Math.hypot(getBR().x - startX, getBR().y - startY) / 1500);
+
+      new Promise(function (resolve) {
+        activeAnim = animate(flyDur, function (t) {
+          if (panel._repairToken !== myToken) return;
+          var to = getBR();
+          var dx = to.x - startX, dy = to.y - startY;
+          var len = Math.hypot(dx, dy) || 1;
+          var cx = (startX + to.x) / 2 + (-dy / len) * (0.16 * len);
+          var cy = (startY + to.y) / 2 + (dx / len) * (0.16 * len);
+          var u = 1 - t;
+          setRedPos(u * u * startX + 2 * u * t * cx + t * t * to.x, u * u * startY + 2 * u * t * cy + t * t * to.y);
+        }, resolve);
+      }).then(function () {
+        if (panel._repairToken !== myToken) return;
+        redPulse();
+        return new Promise(function (r) { setTimeout(r, 120); });
+      }).then(function () {
+        if (panel._repairToken !== myToken) return;
+        var r = docRect(panel);
+        var sw = r.width, sh = r.height;
+        var tw = panel._origW || sw, th = panel._origH || sh;
+        repairBox = makeBox(0);
+        repairBox.el.style.color = redCol;
+        repairBox.el.style.borderColor = redCol;
+        repairBox.hd.style.background = redCol;
+        repairBox.hd.style.color = '#FFFFFF';
+
+        return new Promise(function (resolve) {
+          activeAnim = animate(0.55, function (t) {
+            if (panel._repairToken !== myToken) return;
+            var cw = sw + (tw - sw) * t;
+            var ch = sh + (th - sh) * t;
+            panel.style.width = cw + 'px';
+            panel.style.height = ch + 'px';
+            var nr = docRect(panel);
+            repairBox.el.style.left = (nr.left - 3) + 'px';
+            repairBox.el.style.top = (nr.top - 3) + 'px';
+            repairBox.el.style.width = (nr.width + 6) + 'px';
+            repairBox.el.style.height = (nr.height + 6) + 'px';
+            repairBox.hd.textContent = Math.round(cw) + ' × ' + Math.round(ch);
+            setRedPos(nr.right, nr.bottom);
+          }, resolve);
+        });
+      }).then(function () {
+        if (panel._repairToken !== myToken) return;
+        if (repairBox) { repairBox.el.remove(); repairBox = null; }
+        panel.style.width = '';
+        panel.style.height = '';
+        panel.classList.remove('tampered');
+        panel.classList.add('locked');
+        panel._locked = true;
+        delete panel._origW;
+        delete panel._origH;
+        panel._cancelRepair = null;
+
+        var lockTag = panel.querySelector('.panel-lock-tag');
+        if (!lockTag) {
+          lockTag = document.createElement('span');
+          lockTag.className = 'panel-lock-tag';
+          panel.appendChild(lockTag);
+        }
+        lockTag.textContent = document.documentElement.lang === 'en' ? 'LOCKED' : 'VERROUILLÉ';
+
+        tag.textContent = document.documentElement.lang === 'en' ? 'LOCKED' : 'VERROUILLÉ';
+        redPulse();
+        triggerLockShake(panel);
+
+        setTimeout(function () {
+          el.style.opacity = '0';
+          setTimeout(function () { el.remove(); }, 380);
+        }, 650);
+      });
+    }
+
+    function setupTamperHandles() {
+      document.querySelectorAll('.panel').forEach(function (panel) {
+        if (panel.querySelector('.panel-resize')) return;
+        var handle = document.createElement('div');
+        handle.className = 'panel-resize';
+        handle.title = document.documentElement.lang === 'en' ? 'Drag to resize' : 'Glisser pour redimensionner';
+        panel.appendChild(handle);
+        panel._repairToken = 0;
+        panel._tamperCount = 0;
+        panel._locked = false;
+
+        handle.addEventListener('pointerdown', function (e) {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          if (panel._locked) {
+            var lockTag = panel.querySelector('.panel-lock-tag');
+            if (lockTag) lockTag.textContent = document.documentElement.lang === 'en' ? 'LOCKED' : 'VERROUILLÉ';
+            triggerLockShake(panel);
+            return;
+          }
+          handle.setPointerCapture(e.pointerId);
+          clearTimeout(panel._repairTimer);
+          if (panel._cancelRepair) {
+            panel._repairToken++;
+            panel._cancelRepair();
+            panel._cancelRepair = null;
+          }
+
+          var rect = panel.getBoundingClientRect();
+          if (!panel._origW) {
+            panel._origW = rect.width;
+            panel._origH = rect.height;
+          }
+          var startX = e.clientX, startY = e.clientY;
+          var startW = rect.width, startH = rect.height;
+          panel.classList.add('tampered');
+          panel.style.width = startW + 'px';
+          panel.style.height = startH + 'px';
+
+          function onMove(ev) {
+            var nw = Math.max(200, Math.min(window.innerWidth - 32, startW + (ev.clientX - startX)));
+            var nh = Math.max(150, Math.min(panel._origH + 280, startH + (ev.clientY - startY)));
+            panel.style.width = nw + 'px';
+            panel.style.height = nh + 'px';
+          }
+          function onUp() {
+            handle.removeEventListener('pointermove', onMove);
+            handle.removeEventListener('pointerup', onUp);
+            handle.removeEventListener('pointercancel', onUp);
+            var curR = panel.getBoundingClientRect();
+            if (Math.abs(curR.width - panel._origW) < 10 && Math.abs(curR.height - panel._origH) < 10) {
+              panel.style.width = '';
+              panel.style.height = '';
+              panel.classList.remove('tampered');
+              delete panel._origW;
+              delete panel._origH;
+              return;
+            }
+            panel._tamperCount = (panel._tamperCount || 0) + 1;
+            var tokenSnap = ++panel._repairToken;
+            var shouldLock = panel._tamperCount >= 3;
+            panel._repairTimer = setTimeout(function () {
+              if (panel._repairToken === tokenSnap) {
+                if (shouldLock) dispatchRedLock(panel);
+                else dispatchRepair(panel);
+              }
+            }, 420);
+          }
+          handle.addEventListener('pointermove', onMove);
+          handle.addEventListener('pointerup', onUp);
+          handle.addEventListener('pointercancel', onUp);
+        });
+      });
+    }
+
+    setupTamperHandles();
     startBuild();
   } catch (err) {
     document.querySelectorAll('[data-agent]').forEach(function (el) {
